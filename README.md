@@ -32,6 +32,17 @@ PSF_VERIFY_NOTEBOOK=<a checkout of psf-os-lab-notebook> pytest psf-verify/tests
 
 Without `PSF_VERIFY_NOTEBOOK` the tests that rebuild recorded circuits are skipped.
 
+The record tests read only these folders of the notebook (a full checkout is over 1 GB; these alone are enough):
+`results/ohm-ruler7-night-2026-11-30/or7`, `results/ohm-ruler5-night-2026-11-27/or5`,
+`results/ohm-ruler4-night-2026-11-26/or4`, `results/twin-2026-11-13/ibm_marrakesh_hub`,
+`results/twin-2026-11-13/ibm_marrakesh_xx`, `results/daily/2026-11-05/ibm_fez/run`,
+`results/os3d-gate-2026-11-07/ibm_marrakesh/run`.
+
+"Gate-identical" means: the same gate names, qubits, classical bits and order, with every angle rounded to 10
+decimals (`psf_verify.assent.gate_list`, psf-os's gatehash rule). On one Windows machine with numpy 2.4.6, three string
+mirrors' RZ angles differed from the recorded ones in the last digit (below 1e-15); on Linux with numpy 2.5.5 they
+were equal to the last digit. Agreement beyond the rounding depends on the machine.
+
 ## Licence
 
 AGPL-3.0-only (`LICENSE`). Contributions: see `CONTRIBUTING.md` (a draft, not in force).
