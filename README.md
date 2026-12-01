@@ -38,6 +38,12 @@ The record tests read only these folders of the notebook (a full checkout is ove
 `results/twin-2026-11-13/ibm_marrakesh_xx`, `results/daily/2026-11-05/ibm_fez/run`,
 `results/os3d-gate-2026-11-07/ibm_marrakesh/run`.
 
+Records left out of the release condition "same circuits" (home's decision of 2026-12-01), because they cannot be
+rebuilt from what they hold: `results/os2d-2026-11-04` (its folders hold no circuit files: `V/runs/` has json only and
+`V/job/` no circuits.qpy), and the three hexagonal-lattice mirrors of `results/os3d-gate-2026-11-07`
+(`p2d_hex_t1_mirror` to `p2d_hex_t3_mirror`), which psf-os built from the logical circuit, a file the record does not
+hold; a mirror of the compiled circuit gives other gates. The test names those three and does not compare them.
+
 "Gate-identical" means: the same gate names, qubits, classical bits and order, with every angle rounded to 10
 decimals (`psf_verify.assent.gate_list`, psf-os's gatehash rule). On one Windows machine with numpy 2.4.6, three string
 mirrors' RZ angles differed from the recorded ones in the last digit (below 1e-15); on Linux with numpy 2.5.5 they

@@ -55,10 +55,12 @@ def finish(circuit, target, level=1):
     return pm.run(circuit)
 
 
-def zero_mirror(compiled, measure_qubits, level=1):
+def zero_mirror(compiled, measure_qubits, level=1, target=None):
     """The |0> mirror of a compiled user circuit (its final measurements are dropped): the body, a barrier, its inverse,
     then clbit k = Z of measure_qubits[k]; finished as psf-os finishes a mirror, with target_of(compiled), at `level`
-    (1 as user2d.build_batch; 0 as grid3d.mirror_of_compiled, psf-os 0.3.3 psf_os/grid3d.py (e652257))."""
+    (1 as user2d.build_batch; 0 as grid3d.mirror_of_compiled, psf-os 0.3.3 psf_os/grid3d.py (e652257)).
+    `target`: a Qiskit Target to finish with in place of target_of(compiled) (home's decision of 2026-12-01: psf-os
+    0.4 may pass its own); which level was used is to be written in the manifest (the next part)."""
     from qiskit import QuantumCircuit
     body = compiled.remove_final_measurements(inplace=False) if compiled.num_clbits else compiled
     phys = list(measure_qubits)
@@ -68,7 +70,7 @@ def zero_mirror(compiled, measure_qubits, level=1):
     out.compose(body.inverse(), qubits=list(range(body.num_qubits)), inplace=True)
     for k, q in enumerate(phys):
         out.measure(q, k)
-    return finish(out, target_of(compiled), level)
+    return finish(out, target if target is not None else target_of(compiled), level)
 
 
 def measured_qubits(circuit):

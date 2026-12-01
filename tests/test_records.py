@@ -145,3 +145,17 @@ if __name__ == "__main__":
         kinds = sorted({r[1] for r in res})
         print(key, {k: (sum(1 for r in res if r[1] == k and r[2] == "SAME"), sum(1 for r in res if r[1] == k))
                     for k in kinds}, [r for r in res if r[2] != "SAME"][:3])
+
+
+def test_a_given_target_is_used():
+    """zero_mirror(..., target=T) finishes with T (home's decision of 2026-12-01): with target_of(compiled) passed in,
+    the circuit is the same as without it (one recorded circuit)."""
+    from psf_verify.assent import gate_list
+    from psf_verify.build import rulers
+    folder = os.path.join(NB, RECORDS["ohm-ruler7-night-2026-11-30"])
+    sent = sent_circuits(folder)
+    cu = sent["p2d_A0_t3_L_s00"][0]
+    q = rulers.measured_qubits(cu)
+    a = rulers.zero_mirror(cu, q)
+    b = rulers.zero_mirror(cu, q, target=rulers.target_of(cu))
+    assert gate_list(a) == gate_list(b) == gate_list(sent["p2d_A0_t3_L_s00_mirror"][0])
