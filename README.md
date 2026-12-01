@@ -5,7 +5,7 @@ answer two questions: can this result be read, and how much of the signal did th
 
 **Status: pre-release (0.1.0.dev0).** Not on PyPI. To be released together with psf-os 0.4. This first part holds the
 check circuits (`psf_verify.build`: floor, mirror, Clifford twin, the rulers' |0> mirrors, string mirrors and readout
-circuits) and the circuit as sent (`psf_verify.assent`: waits, parked qubits, gate summary and hash). The recount, the
+circuits) with `build.checks` and its manifest (each mirror's finishing level recorded) and the circuit as sent (`psf_verify.assent`: waits, parked qubits, gate summary and hash). The recount, the
 words and the sealed answers come next.
 
 What it does:
