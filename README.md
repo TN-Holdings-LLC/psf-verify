@@ -43,7 +43,8 @@ Measured on 2026-12-02 on a 4-vCPU Linux machine (Ubuntu 24.04, Python 3.12): th
 The seeds are fixed, so two runs on one machine print the same values; the last digit can differ from machine to
 machine. The card's M is the plain mean of <Z> over the measured qubits: for a pattern whose mean is near zero (here
 the alternating Neel pattern) it stays small however much of the signal the device keeps, so read it with the MSE
-and the twin, not alone.
+and the twin, not alone. The user circuit itself is judged (READS, r) only when its exact answers are given to
+`recount.card`; without them the card holds the checks alone.
 
 ## Tests
 
