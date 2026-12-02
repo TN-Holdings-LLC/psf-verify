@@ -55,6 +55,10 @@ def test_plan_rebuilds_the_record(key):
     assert checked, "no check circuit compared"
     bad = [e["label"] for e in checked if gate_list(plan.circuits[e["label"]]) != gate_list(sent[e["label"]][0])]
     assert not bad, bad
+    # decision 4 (2026-12-02): circuits rebuilt from a record keep the register names they were sent with
+    names = [e["label"] for e in checked if [r.name for r in plan.circuits[e["label"]].cregs] !=
+             [r.name for r in sent[e["label"]][0].cregs]]
+    assert not names, names
     sent_checks = {n for n in sent if n.endswith(("_mirror", "_smirror", "_floor", "_twin")) or "readout" in n}
     assert sent_checks - skip <= {e["label"] for e in checked}, sorted(sent_checks - skip - {e["label"] for e in checked})
 
