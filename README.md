@@ -72,6 +72,20 @@ decimals (`psf_verify.assent.gate_list`, psf-os's gatehash rule). On one Windows
 mirrors' RZ angles differed from the recorded ones in the last digit (below 1e-15); on Linux with numpy 2.5.5 they
 were equal to the last digit. Agreement beyond the rounding depends on the machine.
 
+## Collaboration beyond IBM
+
+psf-verify's checks are built from the circuit as it will be sent and read back from raw counts; nothing in them
+depends on a provider's calibration data or layout. Its tests so far are on IBM Heron records, and version 0.1 accepts
+the gate set CZ, RZ, SX and X. We are open to collaboration with other hardware providers, cloud platforms and research
+groups: for example, other native gate sets (such as ECR, iSWAP or Mølmer-Sørensen gates), other connectivities
+(square lattices, all-to-all trapped ions) or other ways of returning counts, and partnerships for running the checks
+on other devices. What a backend needs: it runs circuits as sent (no compiler pass that cancels a mirror) and returns
+raw counts per circuit.
+
+Contributions are released under AGPL-3.0 and credited in the changelog; contributors sign the contributor licence
+agreement in `CONTRIBUTING.md` (a draft, not yet in force), which also lets TN Holdings LLC offer psf-verify under other
+terms. Papers are discussed case by case. Contact: love.os.architect@proton.me
+
 ## Licence
 
 AGPL-3.0-only (`LICENSE`). Contributions: see `CONTRIBUTING.md` (a draft, not in force).
