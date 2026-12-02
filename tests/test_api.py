@@ -32,6 +32,11 @@ def _examples():
     return re.findall(r"```python\n(.*?)```", open(path, encoding="utf-8").read(), re.S)
 
 
+def test_api_md_is_present():
+    """docs/api.md is in the checkout and in the sdist (MANIFEST.in); without it the examples below would not run."""
+    assert _examples(), "docs/api.md not found or without examples"
+
+
 @pytest.mark.parametrize("k", range(len(_examples())))
 def test_api_example_runs(k):
     code = _examples()[k]

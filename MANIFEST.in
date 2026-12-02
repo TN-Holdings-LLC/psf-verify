@@ -1,0 +1,5 @@
+# The sdist carries what the tests and the reader need beside the package: the API description (its examples are
+# run by tests/test_api.py), the example, the changelog and the citation file.
+include CHANGELOG.md CITATION.cff CONTRIBUTING.md
+recursive-include docs *.md
+recursive-include examples *.py

@@ -36,10 +36,14 @@ pip install "./psf-verify[examples]"
 python psf-verify/examples/e2e_qiskit_fakefez.py
 ```
 
+From PyPI, once released: `pip install "psf-verify[examples]"`, then take `examples/e2e_qiskit_fakefez.py` from this
+repository (or from the sdist, which carries it) and run it with `python e2e_qiskit_fakefez.py`.
+
 It compiles a 12-qubit Ising circuit for FakeFez with Qiskit, adds the floor, the mirror and the Clifford twin, runs
 them as one job and prints the circuit's values beside the card (the mirror's flags, the twin's READS and r_twin).
 Simulation only: FakeFez is a local copy of a device's properties and Aer adds its noise; no account, no device.
-Measured on 2026-12-02 on a 4-vCPU Linux machine (Ubuntu 24.04, Python 3.12): the install 24 s, the run 38 s.
+Measured on 2026-12-02 on 4-vCPU Linux machines (Ubuntu 24.04, Python 3.11 to 3.13): the install 16 to 24 s, the run
+19 to 38 s, depending on the machine.
 The seeds are fixed, so two runs on one machine print the same values; the last digit can differ from machine to
 machine. The card's M is the plain mean of <Z> over the measured qubits: for a pattern whose mean is near zero (here
 the alternating Neel pattern) it stays small however much of the signal the device keeps, so read it with the MSE
@@ -88,8 +92,8 @@ psf-verify 0.1.0 is released when the five conditions of its design (the noteboo
 | 1 | **Same circuits**: the check circuits psf-verify builds are gate-identical to the ones sent | 146 recorded check circuits rebuilt gate-identical from 7 record folders (three ruler nights, two twin jobs, a daily job, the 3D lattices); `build.checks` rebuilds every one of them with the finishing level recorded. Left out, with the reason above: `os2d-2026-11-04` (no circuit files) and three hexagonal mirrors built from a logical circuit | `tests/test_records.py`, `tests/test_plan.py` |
 | 2 | **Same numbers**: the recount gives every committed score to 1e-9, with the same words | The five ruler nights 11-25 to 12-01: `scores3.json` (5 nights), `scores4.json` (11-26), `scores5.json` (3 nights) and `qubits.csv` (4 nights), no difference; the cards and twin rows of `twin-2026-11-13` (2 jobs); the floor, mirror and flag rule of `os2d-2026-11-04`; the 11-25 answers sealed byte for byte | `tests/test_recount_records.py` |
 | 3 | **Reproduce**: the notebook's `reproduce.py` with psf-os 0.4 and psf-verify 0.1, every result SAME | Not yet: needs psf-os 0.4, which will depend on psf-verify | |
-| 4 | **Second hand**: an independent recount agrees | 12-01: psf-verify's recount against the independent check of that night, every value equal (the only differences were the independent check's shortened sentences of one reading table). 11-27 and 11-30: being compared | the notebook's `notes/verify_2026-12-01/` |
-| 5 | **A stranger's trial**: the Quick start passes in an empty environment without psf-os | Being run, from the wheel alone, on Python 3.11 and 3.13 | |
+| 4 | **Second hand**: an independent recount agrees | Nights 11-27, 11-30 and 12-01: psf-verify's recount against the independent check of each night, every value equal (about 900 to 1 100 numbers and 350 to 390 words a night); the only differences were the independent check's shortened sentences of one reading table | the notebook's `notes/verify_2026-11-27/`, `notes/verify_2026-11-30/`, `notes/verify_2026-12-01/` |
+| 5 | **A stranger's trial**: the Quick start passes in an empty environment without psf-os | Passed on 2026-12-02: the wheel alone in new empty environments (Python 3.11 and 3.13, 4 vCPUs), the example run twice with the same values, the tests without the notebook passing; every example of `docs/api.md` ran, and every exception it names was raised as described | |
 
 ## Collaboration beyond IBM
 

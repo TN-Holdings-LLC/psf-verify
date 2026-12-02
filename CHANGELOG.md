@@ -40,12 +40,14 @@ calculation of every moved part is unchanged; each file names its source and com
 2. Same numbers: the ruler nights 11-25 to 12-01 (scores3, scores4, scores5, qubits.csv), the twin-2026-11-13 cards
    and the os2d-2026-11-04 flags re-scored from the raw counts, no difference to 1e-9 and no word changed.
 3. Reproduce with psf-os 0.4: to come with psf-os 0.4.
-4. Second hand: 12-01 agrees with the independent check; 11-27 and 11-30 being compared.
-5. A stranger's trial from the wheel alone: being run.
+4. Second hand: 11-27, 11-30 and 12-01 agree with the independent checks of those nights, every value.
+5. A stranger's trial from the wheel alone (Python 3.11 and 3.13, no psf-os): passed.
 
 ### Packaging
 
 - Python 3.11 or later; numpy 2.4 or later and qiskit 2.6 or later (the oldest versions tested). Extras: `test`
   (pytest), `examples` (qiskit-ibm-runtime for FakeFez, qiskit-aer).
+- The sdist carries `docs/`, `examples/`, the changelog and the citation file (`MANIFEST.in`); the wheel is built with
+  `SOURCE_DATE_EPOCH` so that rebuilding it gives the same bytes.
 - `examples/e2e_qiskit_fakefez.py`: end to end on a simulator (a circuit Qiskit compiled for FakeFez, the checks
   added, one job on Aer, the card).
