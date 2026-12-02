@@ -9,7 +9,9 @@ of an IBM device's properties and AerSimulator.from_backend adds its noise; no a
    twin's exact pattern from being flat (a flat +1 pattern carries no shape).
 2. Qiskit's standard compilation for FakeFez (optimization level 1, no fractional gates).
 3. psf_verify.build.checks adds the floor, the |0> mirror (level 1) and the Clifford twin, with a manifest.
-4. User circuit and checks run as one job on AerSimulator.from_backend(FakeFez()), 1000 shots.
+4. User circuit and checks run as one job on AerSimulator.from_backend(FakeFez()), 1000 shots. The seeds are fixed
+   (the compilation's seed_transpiler 1, Aer's seed_simulator 20261202), so two runs on one machine print the same
+   values; another machine may differ in the last digit.
 5. psf_verify.recount.card reads the counts back: the user circuit's values and, beside them, the floor, the mirror
    (with the flag rule's qubits) and the twin with their words (READS / DOES NOT READ, r_twin against 0.293). The
    counts, the manifest and the card go to JSON (--out). No check corrects the user's value.
@@ -40,7 +42,7 @@ from psf_verify import build, recount
 from psf_verify.build import twin as twin_mod
 
 N, STEPS, J, H = 12, 3, 0.4, 0.6          # RZZ and RX angles per step (illustrative)
-SHOTS, SEED = 1000, 20261202
+SHOTS, SEED, SEED_TRANSPILER = 1000, 20261202, 1   # fixed: two runs on one machine give the same values
 
 
 def quench():
@@ -115,7 +117,8 @@ def main():
     t0 = time.perf_counter()
     backend = FakeFez()
     logical = quench()
-    user = generate_preset_pass_manager(optimization_level=1, backend=backend, seed_transpiler=1).run(logical)
+    user = generate_preset_pass_manager(optimization_level=1, backend=backend,
+                                       seed_transpiler=SEED_TRANSPILER).run(logical)
     times["compile_s"] = time.perf_counter() - t0
 
     t0 = time.perf_counter()
@@ -154,7 +157,8 @@ def main():
 
     lines = [
         f"psf_verify end-to-end example (simulation only: AerSimulator.from_backend(FakeFez()), {a.shots} shots)",
-        f"versions: qiskit {qiskit.__version__}, qiskit-aer {qiskit_aer.__version__}, numpy {np.__version__}",
+        f"versions: qiskit {qiskit.__version__}, qiskit-aer {qiskit_aer.__version__}, numpy {np.__version__}; "
+        f"seeds: transpiler {SEED_TRANSPILER}, simulator {SEED}",
         f"user circuit: {N}-qubit Ising quench from the Neel state, {STEPS} steps; compiled for {backend.name}: "
         f"{dict(user.count_ops())}; measured physical qubits {entry['ising']['measured']}",
         f"job: {len(labels)} circuits {labels}",
@@ -181,6 +185,7 @@ def main():
     print("\n".join(lines))
     out = dict(
         example="e2e_qiskit_fakefez", simulation_only=True, backend=backend.name, shots=a.shots, seed_simulator=SEED,
+        seed_transpiler=SEED_TRANSPILER,
         versions=dict(qiskit=qiskit.__version__, qiskit_aer=qiskit_aer.__version__, numpy=np.__version__,
                       psf_verify=getattr(psf_verify, "__version__", None)),
         manifest=plan.manifest, counts=counts, card=card,

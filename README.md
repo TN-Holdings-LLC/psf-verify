@@ -40,6 +40,10 @@ It compiles a 12-qubit Ising circuit for FakeFez with Qiskit, adds the floor, th
 them as one job and prints the circuit's values beside the card (the mirror's flags, the twin's READS and r_twin).
 Simulation only: FakeFez is a local copy of a device's properties and Aer adds its noise; no account, no device.
 Measured on 2026-12-02 on a 4-vCPU Linux machine (Ubuntu 24.04, Python 3.12): the install 24 s, the run 38 s.
+The seeds are fixed, so two runs on one machine print the same values; the last digit can differ from machine to
+machine. The card's M is the plain mean of <Z> over the measured qubits: for a pattern whose mean is near zero (here
+the alternating Neel pattern) it stays small however much of the signal the device keeps, so read it with the MSE
+and the twin, not alone.
 
 ## Tests
 
