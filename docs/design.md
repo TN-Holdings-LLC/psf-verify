@@ -44,6 +44,19 @@ card.words                                                  # sketch: per cell a
 
 ## Open points for the next step
 
+Readback (2026-12-02, branch readback-2026-12-02): the three parts of section 3's table not moved before are in
+`psf_verify/recount.py`, `psf_verify/words.py` and `psf_verify/seal.py`, their calculation copied unchanged (each
+file's docstring names its sources and commits). The entries:
+- `recount.card(manifest, counts, answers=None, label=None, twin_answers=None, sentinel=None)`: section 4's shape,
+  from build.checks' manifest and counts by label. The manifest has no edges yet, so the flag rule's qubits are read
+  and its edges list is empty; `recount.card_of(read, ...)` is psf-os user2d.card's own shape (records read as psf-os
+  job.read reads them), and the two give the same card on the twin-2026-11-13 records.
+- `recount.score3(build, answers, read, ...)` and `recount.score5(build, answers, read, job_manifest, ...)`: not
+  folded into card. They need the night's build.json (strings, items with positions and labels, cycles, the readout
+  layout), which the step-3 manifest does not hold (open point 1: cells); folding them would change their inputs.
+- Not recomputed: the ring sentinel's status (psf-os sentinel.verdict, not moved); the caller passes it.
+- Not moved: gpu/ohm_ruler_night4.py's score4 (the 11-26 night's scores4.json and qubits.csv), not in the table.
+
 Step 3b (2026-12-02, home's decisions of that day): the register names (decision 4: every check circuit reads into
 the user circuit's register; circuits rebuilt from a record keep the names they were sent with, all `c`; the manifest
 writes `cregs`), fractional-angle gates (decision 5: build.checks stops with UnsupportedGates and asks for a compilation
