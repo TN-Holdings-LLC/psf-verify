@@ -14,8 +14,9 @@ dependencies = ["numpy", "qiskit>=2.0"]
 
 [project.optional-dependencies]
 test = ["pytest"]
-# for examples/ only (FakeFez, a local copy of a device; no account, no network): not needed by psf_verify itself
-examples = ["qiskit-ibm-runtime"]
+# for examples/ only (FakeFez, a local copy of a device, and Aer to simulate it; no account, no network): not needed
+# by psf_verify itself
+examples = ["qiskit-ibm-runtime", "qiskit-aer"]
 
 [tool.setuptools.packages.find]
 include = ["psf_verify*"]
