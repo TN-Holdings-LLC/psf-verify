@@ -71,6 +71,8 @@ class Readout:
 
 @dataclass(frozen=True)
 class RulerSpec:
+    """What the rulers need beyond the user circuits: string mirrors, readout circuits, and the user labels that
+    get a |0> mirror even when "mirror" is not among the kinds."""
     string_mirrors: tuple = ()
     readouts: tuple = ()
     zero_mirrors_of: tuple = ()        # user labels that get a |0> mirror even when "mirror" is not in kinds
@@ -78,6 +80,7 @@ class RulerSpec:
 
 @dataclass
 class Plan:
+    """build.checks' result: circuits (label -> circuit, the user's first) and manifest (one dict per circuit)."""
     circuits: dict = field(default_factory=dict)
     manifest: list = field(default_factory=list)
 

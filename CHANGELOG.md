@@ -1,0 +1,51 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+
+The first release. psf-verify gathers the parts of psf-os 0.3.3 and of the lab notebook that build checks made of the
+user's own compiled circuit and read them back from the raw counts, so that they can be used without psf-os. The
+calculation of every moved part is unchanged; each file names its source and commit in its first lines.
+
+### Build (`psf_verify.build`)
+
+- `build.checks`: the check circuits for compiled user circuits and their manifest (new). The manifest records each
+  mirror's finishing level, the classical register names, each user circuit's CZ couplers (`edges`), a `cell` per
+  entry and whether a twin is flat (`twin_flat`). Check circuits read into the user circuit's register. Circuits with
+  fractional-angle gates (rzz, rx, rzx) or any gate outside the CZ / RZ / SX / X basis stop with `UnsupportedGates`.
+- Moved from psf-os 0.3.3 (e652257): the floor (`user2d.floor_of`), the |0> mirror (`mirror2d.mirror`), the Clifford
+  twin (`twin.py`); from the lab notebook: the string mirror and the readout circuit (`gpu/ohm_ruler_night3.py`,
+  `gpu/ohm_ruler_night4.py`) and the compiled circuit's mirror (`gpu/hub_build.py`). New: `target_of`, a Target made
+  from the circuit's own qubits and couplers for the mirrors' finishing pass.
+
+### The circuit as sent (`psf_verify.assent`)
+
+- Moved from psf-os 0.3.3: `compiled.py` and `gatehash.py` (waits, parked qubits, gate summary and hash), with the
+  parts of `footprint.py` and `feedforward.py` they use (`psf_verify._sim`).
+
+### Read-back (`psf_verify.recount`, `psf_verify.words`, `psf_verify.seal`)
+
+- `recount.score3`, `score4`, `score5`: the ruler nights' scores, from the lab notebook's `gpu/ohm_ruler_night3.py`,
+  `night4.py` and `night5.py` (with `night.py` and `night2.py`).
+- `recount.card_of`: psf-os 0.3.3's `user2d.card`; `recount.card`: the same card from `build.checks`' plan and the
+  counts, with the answers by qubit or in clbit order, the twin's exact values computed when not given, and the user
+  circuit judged only when answers are given.
+- `words`: the words, rules and reading tables, every `[OWNER]` mark moved with its rule; `entrance.verdict` and the
+  twin's line from psf-os 0.3.3.
+- `seal`: the answers by label and their hash, as the lab notebook writes them.
+- Not moved: the ring sentinel's scorer (it stays in psf-os; the card takes its value), the 11-24 night's scores.
+
+### Release condition (design section 5)
+
+1. Same circuits: 146 recorded check circuits rebuilt gate-identical (7 record folders).
+2. Same numbers: the ruler nights 11-25 to 12-01 (scores3, scores4, scores5, qubits.csv), the twin-2026-11-13 cards
+   and the os2d-2026-11-04 flags re-scored from the raw counts, no difference to 1e-9 and no word changed.
+3. Reproduce with psf-os 0.4: to come with psf-os 0.4.
+4. Second hand: 12-01 agrees with the independent check; 11-27 and 11-30 being compared.
+5. A stranger's trial from the wheel alone: being run.
+
+### Packaging
+
+- Python 3.11 or later; numpy 2.4 or later and qiskit 2.6 or later (the oldest versions tested). Extras: `test`
+  (pytest), `examples` (qiskit-ibm-runtime for FakeFez, qiskit-aer).
+- `examples/e2e_qiskit_fakefez.py`: end to end on a simulator (a circuit Qiskit compiled for FakeFez, the checks
+  added, one job on Aer, the card).

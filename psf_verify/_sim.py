@@ -30,6 +30,7 @@ def walk(qc):
 
 
 def cz_count(qc):
+    """The number of CZ gates of qc, inside conditional blocks too."""
     return sum(1 for n, _ in walk(qc) if n == "cz")
 
 

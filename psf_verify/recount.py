@@ -22,6 +22,8 @@ The words and reading tables are in psf_verify/words.py.
 """
 from __future__ import annotations
 
+__all__ = ["card", "card_of", "score3", "score4", "score5", "sentinel_overlap_of", "twin_row", "z_values", "flags"]
+
 import math
 
 import numpy as np
@@ -35,10 +37,12 @@ UNIFORM_FLOOR = 0.05                    # a window position takes part in the un
 
 
 def window(t):
+    """The window's chain positions at depth t (positions H .. H + 2t - 2)."""
     return list(range(H, H + 2 * t - 1))
 
 
 def tag(arm, t, form, name):
+    """The ruler nights' item name, e.g. A0_t3_L_s00."""
     return f"{arm}_t{t}_{form}_{name}"
 
 
@@ -719,6 +723,7 @@ def or4_2(b, mirror_by):
 
 # ------------------------------------------------------------------------------- psf-os 0.3.3: the card
 def tag_of(name, rec):
+    """The user circuit's tag of a psf-os record (its `tag`, else the name without p2d_ and _floor / _mirror)."""
     if "tag" in rec:
         return rec["tag"]
     base = name[len("p2d_"):]

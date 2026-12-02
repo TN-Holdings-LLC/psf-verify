@@ -13,6 +13,10 @@ The words of the floor and the mirror (the flag rule) are with the card in psf_v
 """
 from __future__ import annotations
 
+__all__ = ["LEVEL", "T975", "t975", "words", "word", "word_ruler", "word_uniform", "TAU", "KEEP_FRACTION", "RULERS",
+           "READ_TABLE_A", "READ_TABLE_B", "TAU5", "TAUS_BESIDE", "READ_TABLE_C", "EXPECT", "READ_EXPECTED",
+           "READ_DE_VS_D", "READ_LINE", "CAVEAT", "verdict"]
+
 import math
 
 import numpy as np
@@ -22,10 +26,12 @@ LEVEL = 0.05
 
 
 def word_ruler(d, se):                                      # [OWNER]
+    """The 11-24 night's ruler word: AGREES when |d| < 2 se."""
     return "AGREES" if abs(d) < 2 * se else "DIFFERS"
 
 
 def word_uniform(p, n):                                     # [OWNER]
+    """The one-factor test's word: NOT READ below two positions, UNIFORM when p >= LEVEL."""
     if n < 2:
         return "NOT READ"
     return "UNIFORM" if p >= LEVEL else "NOT UNIFORM"
@@ -42,6 +48,7 @@ def t975(dof):
 
 
 def words(d, se, K):
+    """The 2 SE word and the t-quantile word (K - 1 degrees of freedom) of d against se."""
     return {"2se": "AGREES" if abs(d) < 2 * se else "DIFFERS",
             "t": "AGREES" if abs(d) < t975(K - 1) * se else "DIFFERS"}
 

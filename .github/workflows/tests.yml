@@ -1,0 +1,46 @@
+# Tests without the lab notebook (the record tests skip themselves when PSF_VERIFY_NOTEBOOK is unset), on Python
+# 3.11, 3.12 and 3.13, and the end-to-end example on a simulator (FakeFez is a local copy of a device's properties;
+# no account, no device, no network beyond installing the packages).
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install ".[test]"
+      - name: psf-os is not installed
+        run: python -c "import importlib.util, sys; sys.exit(importlib.util.find_spec('psf_os') is not None)"
+      - name: Tests (no notebook)
+        run: python -m pytest -q tests
+
+  example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install ".[examples]"
+      - name: End-to-end example (simulation only)
+        run: python examples/e2e_qiskit_fakefez.py --out e2e_out.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e2e-output
+          path: e2e_out.json

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use psf-verify, please cite it as below."
+title: "psf-verify: checks made of the user's own compiled circuit, read back from the raw counts"
+type: software
+authors:
+  - name: "TN Holdings"
+version: "0.1.0"
+license: AGPL-3.0-only
+repository-code: "https://github.com/TN-Holdings-LLC/psf-verify"
+keywords:
+  - quantum computing
+  - verification
+  - IBM Heron
+  - mirror circuits
+  - Clifford twin
+# doi: to be filled in after the Zenodo deposit

@@ -40,6 +40,10 @@ gates run together). The circuit's name and metadata are not part of it.
 """
 from __future__ import annotations
 
+__all__ = ["waits", "waits_record", "check_parked", "plan_anchors", "anchors", "wait_spans", "summary",
+           "summary_difference", "schedule", "lengths", "gate_list", "circuits_hash", "qpy_hash", "circuits_digest",
+           "qpy_digest"]
+
 import hashlib
 import json
 
@@ -382,6 +386,8 @@ def _param(p):
 
 
 def gate_list(circuit):
+    """The circuit as a plain dict: num_qubits, num_clbits and per instruction [name, qubit indices, clbit indices,
+    parameters rounded to ROUND decimals]. Two circuits are gate-identical when their gate_list are equal."""
     out = []
     for ins in circuit.data:
         out.append([ins.operation.name,
@@ -450,6 +456,7 @@ def circuits_digest(circuits):
 
 
 def qpy_digest(path):
+    """circuits_digest of the circuits stored in the QPY file at `path`."""
     from qiskit import qpy
     with open(path, "rb") as f:
         return circuits_digest(qpy.load(f))

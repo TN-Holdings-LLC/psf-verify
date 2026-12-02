@@ -3,12 +3,13 @@
 Checks made of the user's own compiled circuit, added to the same job and read back from the raw counts. Per job they
 answer two questions: can this result be read, and how much of the signal did the device keep.
 
-**Status: pre-release (0.1.0.dev0).** Not on PyPI. To be released together with psf-os 0.4. This first part holds the
-check circuits (`psf_verify.build`: floor, mirror, Clifford twin, the rulers' |0> mirrors, string mirrors and readout
-circuits) with `build.checks` and its manifest (each mirror's finishing level recorded) and the circuit as sent (`psf_verify.assent`: waits, parked qubits, gate summary and hash), and the
-read-back side moved from the notebook and psf-os 0.3.3 (`psf_verify.recount`, `psf_verify.words`, `psf_verify.seal`:
-the scores from the raw counts, the words and reading tables, the sealed answers). Circuits with fractional-angle gates
-(rzz, rx) are not handled in 0.1: `build.checks` stops and asks for a compilation without them.
+**Status: 0.1.0, prepared for release; not yet on PyPI.** It holds the check circuits (`psf_verify.build`: floor,
+mirror, Clifford twin, the rulers' |0> mirrors, string mirrors and readout circuits) with `build.checks` and its
+manifest, the circuit as sent (`psf_verify.assent`: waits, parked qubits, gate summary and hash), and the read-back
+side moved from the notebook and psf-os 0.3.3 (`psf_verify.recount`, `psf_verify.words`, `psf_verify.seal`: the cards
+and scores from the raw counts, the words and reading tables, the sealed answers). The entries are described in
+[`docs/api.md`](docs/api.md); the release's content in [`CHANGELOG.md`](CHANGELOG.md). Circuits with fractional-angle
+gates (rzz, rx) are not handled in 0.1: `build.checks` stops and asks for a compilation without them.
 
 What it does:
 - works on the circuit **as it will be sent** (physical qubits, the device's gates, after any compiler);
@@ -71,6 +72,19 @@ hold; a mirror of the compiled circuit gives other gates. The test names those t
 decimals (`psf_verify.assent.gate_list`, psf-os's gatehash rule). On one Windows machine with numpy 2.4.6, three string
 mirrors' RZ angles differed from the recorded ones in the last digit (below 1e-15); on Linux with numpy 2.5.5 they
 were equal to the last digit. Agreement beyond the rounding depends on the machine.
+
+## Release condition
+
+psf-verify 0.1.0 is released when the five conditions of its design (the notebook's
+`notes/psfos_0.4_plan/psf_verify_design.md`, section 5) hold. Where each stands:
+
+| | Condition | How it is met | Where |
+|---|---|---|---|
+| 1 | **Same circuits**: the check circuits psf-verify builds are gate-identical to the ones sent | 146 recorded check circuits rebuilt gate-identical from 7 record folders (three ruler nights, two twin jobs, a daily job, the 3D lattices); `build.checks` rebuilds every one of them with the finishing level recorded. Left out, with the reason above: `os2d-2026-11-04` (no circuit files) and three hexagonal mirrors built from a logical circuit | `tests/test_records.py`, `tests/test_plan.py` |
+| 2 | **Same numbers**: the recount gives every committed score to 1e-9, with the same words | The five ruler nights 11-25 to 12-01: `scores3.json` (5 nights), `scores4.json` (11-26), `scores5.json` (3 nights) and `qubits.csv` (4 nights), no difference; the cards and twin rows of `twin-2026-11-13` (2 jobs); the floor, mirror and flag rule of `os2d-2026-11-04`; the 11-25 answers sealed byte for byte | `tests/test_recount_records.py` |
+| 3 | **Reproduce**: the notebook's `reproduce.py` with psf-os 0.4 and psf-verify 0.1, every result SAME | Not yet: needs psf-os 0.4, which will depend on psf-verify | |
+| 4 | **Second hand**: an independent recount agrees | 12-01: psf-verify's recount against the independent check of that night, every value equal (the only differences were the independent check's shortened sentences of one reading table). 11-27 and 11-30: being compared | the notebook's `notes/verify_2026-12-01/` |
+| 5 | **A stranger's trial**: the Quick start passes in an empty environment without psf-os | Being run, from the wheel alone, on Python 3.11 and 3.13 | |
 
 ## Collaboration beyond IBM
 

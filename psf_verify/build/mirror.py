@@ -34,4 +34,5 @@ def mirror(logical, measure_qubits=None):
 
 
 def cz_count(c):
+    """The number of CZ gates of circuit c."""
     return sum(1 for i in c.data if i.operation.name == "cz")

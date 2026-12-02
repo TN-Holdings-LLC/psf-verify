@@ -8,6 +8,8 @@ sort_keys=True), and prints the sha256 of the file's bytes; here the same text i
 """
 from __future__ import annotations
 
+__all__ = ["by_label", "answers_text", "by_label_text", "sha256_text"]
+
 import hashlib
 import json
 

@@ -1,22 +1,42 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "psf-verify"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Checks made of the user's own compiled circuit, added to the same job and read back from the raw counts"
 readme = "README.md"
 license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [{ name = "TN Holdings" }]
-dependencies = ["numpy", "qiskit>=2.0"]
+keywords = ["quantum computing", "verification", "mirror circuits", "Clifford twin", "qiskit", "IBM Heron"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+# The lower bounds are the oldest versions the tests were run on (numpy 2.4.6 on Python 3.11, qiskit 2.6.2); older
+# ones may work but were not tried.
+dependencies = ["numpy>=2.4", "qiskit>=2.6"]
 
 [project.optional-dependencies]
 test = ["pytest"]
 # for examples/ only (FakeFez, a local copy of a device, and Aer to simulate it; no account, no network): not needed
 # by psf_verify itself
-examples = ["qiskit-ibm-runtime", "qiskit-aer"]
+examples = ["qiskit-ibm-runtime", "qiskit-aer>=0.18"]
+
+[project.urls]
+Repository = "https://github.com/TN-Holdings-LLC/psf-verify"
+"Lab notebook" = "https://github.com/TN-Holdings-LLC/psf-os-lab-notebook"
+Changelog = "https://github.com/TN-Holdings-LLC/psf-verify/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 include = ["psf_verify*"]
