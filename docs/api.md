@@ -1,8 +1,10 @@
 # psf-verify 0.1.0: the entries
 
 Everything below is importable as written; anything not listed (names starting with `_`, or not in a module's
-`__all__`) may change without notice. psf-verify never imports psf-os. The examples run as they stand with
-`pip install "psf-verify[examples]"`; the ones marked *notebook* also need a checkout of
+`__all__`) may change without notice. psf-verify never imports psf-os. The examples run as they stand once psf-verify is installed
+with its examples extra, from GitHub until it is on PyPI (`pip install "./psf-verify[examples]"` in a clone, or
+`pip install "psf-verify[examples] @ git+https://github.com/TN-Holdings-LLC/psf-verify@v0.1.0"`; README, Quick start);
+the ones marked *notebook* also need a checkout of
 [psf-os-lab-notebook](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook) at `PSF_VERIFY_NOTEBOOK`.
 
 ## psf_verify.build

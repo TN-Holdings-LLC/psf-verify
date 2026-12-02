@@ -45,6 +45,8 @@ calculation of every moved part is unchanged; each file names its source and com
 
 ### Packaging
 
+- Installed from GitHub, the tag `v0.1.0` (a clone and `pip install ./psf-verify`, or `pip install` of
+  `git+https://github.com/TN-Holdings-LLC/psf-verify@v0.1.0`); not on PyPI yet, it will be uploaded there later.
 - Python 3.11 or later; numpy 2.4 or later and qiskit 2.6 or later (the oldest versions tested). Extras: `test`
   (pytest), `examples` (qiskit-ibm-runtime for FakeFez, qiskit-aer).
 - The sdist carries `docs/`, `examples/`, the changelog and the citation file (`MANIFEST.in`); the wheel is built with

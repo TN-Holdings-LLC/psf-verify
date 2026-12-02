@@ -3,7 +3,7 @@
 Checks made of the user's own compiled circuit, added to the same job and read back from the raw counts. Per job they
 answer two questions: can this result be read, and how much of the signal did the device keep.
 
-**Status: 0.1.0, prepared for release; not yet on PyPI.** It holds the check circuits (`psf_verify.build`: floor,
+**Status: 0.1.0, installed from GitHub (tag `v0.1.0`); not on PyPI yet, it will be uploaded there later.** It holds the check circuits (`psf_verify.build`: floor,
 mirror, Clifford twin, the rulers' |0> mirrors, string mirrors and readout circuits) with `build.checks` and its
 manifest, the circuit as sent (`psf_verify.assent`: waits, parked qubits, gate summary and hash), and the read-back
 side moved from the notebook and psf-os 0.3.3 (`psf_verify.recount`, `psf_verify.words`, `psf_verify.seal`: the cards
@@ -26,18 +26,21 @@ it assumes heavy-hex; its tests are on IBM Heron records of
 [psf-os-lab-notebook](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook). It never imports
 [psf-os](https://github.com/TN-Holdings-LLC/psf-os); psf-os 0.4 will depend on it.
 
-## Quick start (draft)
+## Quick start
 
-In the folder that holds the `psf-verify` checkout:
+psf-verify is installed from GitHub; it is not on PyPI yet (it will be uploaded there later). With a clone:
 
 ```
+git clone --branch v0.1.0 https://github.com/TN-Holdings-LLC/psf-verify.git
 python3 -m venv venv && . venv/bin/activate
 pip install "./psf-verify[examples]"
 python psf-verify/examples/e2e_qiskit_fakefez.py
 ```
 
-From PyPI, once released: `pip install "psf-verify[examples]"`, then take `examples/e2e_qiskit_fakefez.py` from this
-repository (or from the sdist, which carries it) and run it with `python e2e_qiskit_fakefez.py`.
+Without a clone, pip can install the tag directly:
+`pip install "psf-verify[examples] @ git+https://github.com/TN-Holdings-LLC/psf-verify@v0.1.0"`. The example is not
+inside the installed package: take `examples/e2e_qiskit_fakefez.py` from this repository (or from the sdist of the
+release, which carries it) and run it with `python e2e_qiskit_fakefez.py`.
 
 It compiles a 12-qubit Ising circuit for FakeFez with Qiskit, adds the floor, the mirror and the Clifford twin, runs
 them as one job and prints the circuit's values beside the card (the mirror's flags, the twin's READS and r_twin).
