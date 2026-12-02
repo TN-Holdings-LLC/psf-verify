@@ -71,3 +71,27 @@ def test_manifest_records_the_mirror_level(key):
     assert mirrors and all(e["mirror_level"] == want for e in mirrors)
     assert all(e["mirror_level"] is None for e in plan.manifest if e["kind"] not in ("zero_mirror", "string_mirror"))
     json.dumps(plan.manifest)                                            # the manifest is plain JSON
+
+
+# The 3D lattices' records hold the logical lattice's edges (28 per circuit, routed onto 18 physical couplers): not the
+# couplers of the compiled circuit's CZ gates, so they are not compared.
+EDGES_NOT_COMPARED = {"os3d-gate-2026-11-07": {f"p2d_g3d{g}_t{t}" for g in range(4) for t in (1, 2, 3)}}
+
+
+@pytest.mark.parametrize("key", sorted(TR.RECORDS))
+def test_manifest_edges_are_the_recorded_edges(key):
+    """Home's decision 2 of 2026-12-02: each user entry's edges (the couplers of its CZ gates) equal the edges the
+    record wrote for that circuit, mapped to physical qubits."""
+    plan, _ = plan_of(key)
+    folder = os.path.join(NB, TR.RECORDS[key])
+    skip = EDGES_NOT_COMPARED.get(key, set())
+    compared = 0
+    for e in plan.manifest:
+        if e["kind"] != "user" or e["label"] in skip:
+            continue
+        r = TR._json(os.path.join(folder, "runs", e["label"] + ".json"))
+        m = r.get("mapping") or {}
+        phys = sorted(sorted(int(m[str(a)] if str(a) in m else m.get(a, a)) for a in ed) for ed in r["edges"])
+        assert phys == e["edges"], e["label"]
+        compared += 1
+    assert compared

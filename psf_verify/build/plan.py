@@ -8,8 +8,8 @@ moved builders (floor, mirror, twin, rulers) and records what it built.
                                                    n_qubits=156)])
     plan = build.checks({"u1": compiled_u1}, kinds=("floor", "mirror", "twin"), rulers=spec, mirror_level=1)
     plan.circuits      # label -> circuit (the user's circuits first, then the checks)
-    plan.manifest      # list of dicts, one per circuit: label, kind, of, mirror_level, measured, cz, cregs
-                       # (twin entries also twin_flat)
+    plan.manifest      # list of dicts, one per circuit: label, kind, of, mirror_level, measured, cz, cregs, cell
+                       # (user entries also edges, twin entries also twin_flat)
 
 The rulers cannot be built from the user's circuit alone: a string mirror needs the string's X positions (physical
 qubits) and a readout circuit the string's bits, the physical qubits and the clbit order of the user records; the
@@ -55,6 +55,7 @@ class StringMirror:
     label: str
     of: str
     flips: tuple = ()
+    cell: object = None                # the manifest's cell for this entry (default: the cell of `of`)
 
 
 @dataclass(frozen=True)
@@ -65,6 +66,7 @@ class Readout:
     bits: str
     clbit_order: tuple
     n_qubits: int
+    cell: object = None                # written as given in the manifest (a readout circuit belongs to no user circuit)
 
 
 @dataclass(frozen=True)
@@ -89,6 +91,16 @@ def _entry(label, kind, c, of=None, mirror_level=None, **extra):
              cregs=[r.name for r in c.cregs])
     e.update(extra)
     return e
+
+
+def edges_of(c):
+    """The couplers the circuit's CZ gates use: sorted [a, b] pairs of physical qubits, a < b, each once."""
+    out = set()
+    for ins in c.data:
+        if ins.operation.name == "cz":
+            a, b = sorted(c.find_bit(q).index for q in ins.qubits)
+            out.add((a, b))
+    return [list(e) for e in sorted(out)]
 
 
 def check_basis(compiled):
@@ -143,13 +155,15 @@ def twin_flat(t):
     return bool(np.all(np.abs(_twin.z_exact(t, qs) - 1.0) < 1e-9))
 
 
-def checks(compiled, kinds=KINDS, rulers=None, mirror_level=1, target=None, suffix=None, creg=None):
+def checks(compiled, kinds=KINDS, rulers=None, mirror_level=1, target=None, suffix=None, creg=None, cells=None):
     """The check circuits for `compiled` (dict: label -> compiled user circuit, as it will be sent).
 
     kinds: any of "floor", "mirror", "twin" (each user circuit gets one of each); rulers: a RulerSpec or None;
     mirror_level: the finishing level of every mirror (1 or 0); target: a Qiskit Target for the mirrors' finishing
     pass (default: target_of each user circuit); suffix: the label suffix per kind (default _floor, _mirror, _twin);
-    creg: the classical register name of every check circuit (default: the user circuit's own, decision 4).
+    creg: the classical register name of every check circuit (default: the user circuit's own, decision 4);
+    cells: {user label: cell} (any JSON value, e.g. {"arm": "A0", "t": 3, "pair": "s00"}), written on the user entry and
+    on every check made from it (home's decision 2 of 2026-12-02); user entries also get `edges` (edges_of).
     Raises UnsupportedGates for a user circuit outside the CZ / RZ / SX / X basis (decision 5)."""
     bad = set(kinds) - set(KINDS)
     if bad:
@@ -160,10 +174,14 @@ def checks(compiled, kinds=KINDS, rulers=None, mirror_level=1, target=None, suff
     suf.update(suffix or {})
     check_basis(compiled)
     name_of = {lab: creg if creg is not None else creg_of(c) for lab, c in compiled.items()}
+    cell_of = dict(cells or {})
+    unknown = set(cell_of) - set(compiled)
+    if unknown:
+        raise ValueError(f"cells for circuits not given: {sorted(unknown)}")
     p = Plan()
     for lab, c in compiled.items():
         p.circuits[lab] = c
-        p.manifest.append(_entry(lab, "user", c))
+        p.manifest.append(_entry(lab, "user", c, edges=edges_of(c)))
     zero = {}
     want_zero = set(compiled) if "mirror" in kinds else set()
     if rulers is not None:
@@ -201,6 +219,11 @@ def checks(compiled, kinds=KINDS, rulers=None, mirror_level=1, target=None, suff
             rc = with_creg(_rulers.readout_circuit(r.n_qubits, list(r.physical), r.bits, list(r.clbit_order)), ro_name)
             p.circuits[r.label] = rc
             p.manifest.append(_entry(r.label, "readout", rc, physical=list(r.physical), bits=r.bits))
+    spec_cell = {}
+    if rulers is not None:
+        spec_cell = {x.label: x.cell for x in (*rulers.string_mirrors, *rulers.readouts) if x.cell is not None}
+    for e in p.manifest:                               # the cell: the spec's own, else the user circuit's
+        e["cell"] = spec_cell.get(e["label"], cell_of.get(e["of"] or e["label"]))
     labels = [e["label"] for e in p.manifest]
     if len(set(labels)) != len(labels):
         raise ValueError("two circuits of the plan have the same label")
