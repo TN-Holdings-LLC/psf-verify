@@ -106,8 +106,9 @@ on other devices. What a backend needs: it runs circuits as sent (no compiler pa
 raw counts per circuit.
 
 Contributions are released under AGPL-3.0 and credited in the changelog; contributors sign the contributor licence
-agreement in `CONTRIBUTING.md` (a draft, not yet in force), which also lets TN Holdings LLC offer psf-verify under other
-terms. Papers are discussed case by case. Contact: love.os.architect@proton.me
+agreement in `CONTRIBUTING.md`, which also lets TN Holdings LLC offer psf-verify under other terms. The agreement is a
+draft and not yet in force: until it is, please open an issue to discuss a contribution before writing code; no pull
+request is merged before then. Papers are discussed case by case. Contact: love.os.architect@proton.me
 
 ## Licence
 
