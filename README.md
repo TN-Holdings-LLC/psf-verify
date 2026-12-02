@@ -1,5 +1,7 @@
 # psf-verify
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24746207.svg)](https://doi.org/10.5281/zenodo.24746207)
+
 Checks made of the user's own compiled circuit, added to the same job and read back from the raw counts. Per job they
 answer two questions: can this result be read, and how much of the signal did the device keep.
 
