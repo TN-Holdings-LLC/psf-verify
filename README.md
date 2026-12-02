@@ -25,6 +25,21 @@ it assumes heavy-hex; its tests are on IBM Heron records of
 [psf-os-lab-notebook](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook). It never imports
 [psf-os](https://github.com/TN-Holdings-LLC/psf-os); psf-os 0.4 will depend on it.
 
+## Quick start (draft)
+
+In the folder that holds the `psf-verify` checkout:
+
+```
+python3 -m venv venv && . venv/bin/activate
+pip install "./psf-verify[examples]"
+python psf-verify/examples/e2e_qiskit_fakefez.py
+```
+
+It compiles a 12-qubit Ising circuit for FakeFez with Qiskit, adds the floor, the mirror and the Clifford twin, runs
+them as one job and prints the circuit's values beside the card (the mirror's flags, the twin's READS and r_twin).
+Simulation only: FakeFez is a local copy of a device's properties and Aer adds its noise; no account, no device.
+Measured on 2026-12-02 on a 4-vCPU Linux machine (Ubuntu 24.04, Python 3.12): the install 24 s, the run 38 s.
+
 ## Tests
 
 ```
