@@ -48,6 +48,22 @@ card.words                                                  # sketch: per cell a
    field on every entry, filled from the RulerSpec (e.g. `StringMirror(..., cell="A0_t3_L")`).
 2. Twirled readout circuits (decide in 0.4): a `frames` field on readout entries, or a manifest note that they are
    not twirled.
-3. Circuits compiled outside psf-os (the workplace VS's foreign-circuit trial, 2026-12-02): `final_layout`, measured
-   qubits in another order, idle qubits and ancilla registers are to be read from that trial before this section is
-   final.
+3. Circuits compiled outside psf-os (the workplace VS's trial, 2026-12-02, branch poc-build-2026-12-02, f3b4e08: a
+   12-qubit Ising circuit compiled by Qiskit for FakeFez at level 1; floor, mirror and twin built, 38 noise-free checks
+   passed; a circuit with SWAPs, the layout's reordering, ancillas and measure_all's barrier gave no trouble;
+   build.checks ran as it is). What it found, with proposals:
+   - **Classical register names differ**: the user's circuit, the floor and the twin read into `meas`; the mirrors and
+     readout circuits, built on a new QuantumCircuit, into `c`. A sampler returns results per register name, so the
+     recount would have to read each circuit under its own name. Proposal: build the checks on the user circuit's
+     register (one register: its name), or write `creg` in the manifest. (psf-os's records all use `c`; a guess, not
+     all checked, that this is why it never showed.)
+   - **Fractional gates** (rzz, rx; IBM's fractional-gate targets): the twin cannot be built (not in the CZ / RZ / SX
+     / X basis); the mirror cannot be finished on target_of (no CZ, so no coupler in the Target); on the device's
+     Target it can, but half of its rzz get negative angles, which IBM's runtime validation refuses (from reading its
+     code; nothing was sent). Proposal: check the basis first in build.checks and stop with a plain message, or
+     require the device's Target and check the rzz range [0, pi/2]; how to fold the inverse's angles is to be decided.
+   - **A flat twin**: on this circuit every exact twin value was +1 (small angles rounded to multiples of pi/2), so the
+     twin carries no shape. Proposal: mark it in the manifest (`twin_flat`).
+   - `measured` read from the measurements is enough to build; `final_layout` is not needed. If the recount needs
+     clbit to logical qubit, write the user circuit's final index layout in the manifest (read, not decided). A
+     `touched` field (the physical qubits used) would help the recount.
