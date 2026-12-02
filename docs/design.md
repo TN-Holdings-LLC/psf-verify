@@ -44,6 +44,12 @@ card.words                                                  # sketch: per cell a
 
 ## Open points for the next step
 
+Step 3b (2026-12-02, home's decisions of that day): the register names (decision 4: every check circuit reads into
+the user circuit's register; circuits rebuilt from a record keep the names they were sent with, all `c`; the manifest
+writes `cregs`), fractional-angle gates (decision 5: build.checks stops with UnsupportedGates and asks for a compilation
+without fractional gates; to be considered after psf-os 0.4) and a flat twin (`twin_flat` on every twin entry) are in
+build.checks (`psf_verify/build/plan.py`, `tests/test_step3b.py`). Point 3 below stays as the record of what was found.
+
 1. A cell (the rulers' unit: arm, depth, pairs) is not in the manifest yet; the recount needs it. Proposal: a `cell`
    field on every entry, filled from the RulerSpec (e.g. `StringMirror(..., cell="A0_t3_L")`).
 2. Twirled readout circuits (decide in 0.4): a `frames` field on readout entries, or a manifest note that they are

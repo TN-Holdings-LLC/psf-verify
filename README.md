@@ -5,13 +5,15 @@ answer two questions: can this result be read, and how much of the signal did th
 
 **Status: pre-release (0.1.0.dev0).** Not on PyPI. To be released together with psf-os 0.4. This first part holds the
 check circuits (`psf_verify.build`: floor, mirror, Clifford twin, the rulers' |0> mirrors, string mirrors and readout
-circuits) with `build.checks` and its manifest (each mirror's finishing level recorded) and the circuit as sent (`psf_verify.assent`: waits, parked qubits, gate summary and hash). The recount, the
-words and the sealed answers come next.
+circuits) with `build.checks` and its manifest (each mirror's finishing level recorded) and the circuit as sent (`psf_verify.assent`: waits, parked qubits, gate summary and hash), and the
+read-back side moved from the notebook and psf-os 0.3.3 (`psf_verify.recount`, `psf_verify.words`, `psf_verify.seal`:
+the scores from the raw counts, the words and reading tables, the sealed answers). Circuits with fractional-angle gates
+(rzz, rx) are not handled in 0.1: `build.checks` stops and asks for a compilation without them.
 
 What it does:
 - works on the circuit **as it will be sent** (physical qubits, the device's gates, after any compiler);
 - builds the check circuits that run in the same job as the user's circuits;
-- (next) reads them back from the raw counts and reports them beside the result.
+- reads them back from the raw counts and reports them beside the result (`psf_verify.recount`).
 
 What it does not do:
 - it never places, routes or translates the user's gates, and never reads a calibration number;
@@ -22,6 +24,21 @@ The backend has to run each circuit as sent (no pass that cancels a mirror) and 
 it assumes heavy-hex; its tests are on IBM Heron records of
 [psf-os-lab-notebook](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook). It never imports
 [psf-os](https://github.com/TN-Holdings-LLC/psf-os); psf-os 0.4 will depend on it.
+
+## Quick start (draft)
+
+In the folder that holds the `psf-verify` checkout:
+
+```
+python3 -m venv venv && . venv/bin/activate
+pip install "./psf-verify[examples]"
+python psf-verify/examples/e2e_qiskit_fakefez.py
+```
+
+It compiles a 12-qubit Ising circuit for FakeFez with Qiskit, adds the floor, the mirror and the Clifford twin, runs
+them as one job and prints the circuit's values beside the card (the mirror's flags, the twin's READS and r_twin).
+Simulation only: FakeFez is a local copy of a device's properties and Aer adds its noise; no account, no device.
+Measured on 2026-12-02 on a 4-vCPU Linux machine (Ubuntu 24.04, Python 3.12): the install 24 s, the run 38 s.
 
 ## Tests
 
@@ -36,7 +53,13 @@ The record tests read only these folders of the notebook (a full checkout is ove
 `results/ohm-ruler7-night-2026-11-30/or7`, `results/ohm-ruler5-night-2026-11-27/or5`,
 `results/ohm-ruler4-night-2026-11-26/or4`, `results/twin-2026-11-13/ibm_marrakesh_hub`,
 `results/twin-2026-11-13/ibm_marrakesh_xx`, `results/daily/2026-11-05/ibm_fez/run`,
-`results/os3d-gate-2026-11-07/ibm_marrakesh/run`.
+`results/os3d-gate-2026-11-07/ibm_marrakesh/run`; and for the recount, also `results/ohm-ruler3-night-2026-11-25`,
+`results/ohm-ruler6-night-2026-12-01/or6`, the `answers/` folders of the five ruler nights,
+`results/twin-2026-11-13/answers`, `results/os2d-2026-11-04` and `results/p6-answers-2026-11-04/answers_cpu.json`.
+
+The recount tests re-score the records from their raw counts and compare with the recorded scores: every number to
+1e-9 (|a - b| <= 1e-9 x max(1, |a|, |b|), as the notebook's reproduce.py) and every word the same. The ring
+sentinel's status (psf-os sentinel.verdict) is not recomputed: it is taken from the record.
 
 Records left out of the release condition "same circuits" (home's decision of 2026-12-01), because they cannot be
 rebuilt from what they hold: `results/os2d-2026-11-04` (its folders hold no circuit files: `V/runs/` has json only and
