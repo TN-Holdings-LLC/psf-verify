@@ -43,6 +43,15 @@ calculation of every moved part is unchanged; each file names its source and com
 4. Second hand: 11-27, 11-30 and 12-01 agree with the independent checks of those nights, every value.
 5. A stranger's trial from the wheel alone (Python 3.11 and 3.13, no psf-os): passed.
 
+### Limits, compatibility and tests (README)
+
+- A section "Limits": the twin can be nearly the identity in a circuit of small angles (its exact answer all +1 or the
+  starting pattern), the mirror does not see errors that cancel between U and U-dagger, only the CZ / RZ / SX / X gate
+  set and IBM Heron records so far, simulated values that differ in the last digits from machine to machine, and the
+  DIFFERS that noise alone gives when there are many cells (the notebook's `notes/dry7_2026-12-01/`).
+- Compatibility: within 0.1.x, the names in each module's `__all__` and their arguments do not change.
+- The test counts: with the notebook 69 passed; without it 25 passed and 44 skipped.
+
 ### Packaging
 
 - Installed from GitHub, the tag `v0.1.0` (a clone and `pip install ./psf-verify`, or `pip install` of

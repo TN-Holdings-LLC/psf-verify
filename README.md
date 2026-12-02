@@ -53,6 +53,27 @@ the alternating Neel pattern) it stays small however much of the signal the devi
 and the twin, not alone. The user circuit itself is judged (READS, r) only when its exact answers are given to
 `recount.card`; without them the card holds the checks alone.
 
+## Limits
+
+- **The twin can be nearly the identity.** The Clifford twin rounds every RZ angle to the nearest multiple of pi/2. In
+  a circuit whose angles are small, most rotations round to 0 and the twin is close to the identity: its exact answer
+  can be all +1 (the manifest's `twin_flat`) or the starting pattern itself. Such a twin does not measure how the
+  signal travels through the circuit; it measures only how much of the starting state the device keeps.
+- **The mirror does not see errors that cancel.** A mirror (U, a barrier, U-dagger) returns to its start whatever
+  happened in between, as long as the error made in U is undone in U-dagger (a fixed ZZ coupling, for example). Such
+  errors are not seen by the mirror.
+- **Gates and devices.** 0.1 accepts only CZ, RZ, SX and X (with measure, barrier, delay and id); circuits with
+  fractional-angle gates (rzz, rx, rzx) stop with `UnsupportedGates`. Its tests are on IBM Heron records only.
+- **Simulated values depend on the machine.** With noise, the values of a simulation (the example, the noisy tests)
+  can change in the last digits with the CPU and the versions of numpy and scipy, even with fixed seeds. Compare them
+  within a set tolerance, not digit for digit; where exactness matters, use the exact statevector values.
+- **A few DIFFERS come from noise alone.** With many cells, some words are DIFFERS without any device effect: in the
+  notebook's noise-free runs of the seventh ruler night (`notes/dry7_2026-12-01/`, 20 shot seeds), 3 to 4 of 60 cells
+  per time step (5 to 7 %) were DIFFERS from shot noise alone. The rulers of one cell share the shot noise of the raw
+  counts, so they tend to be DIFFERS together.
+
+**Compatibility.** Within 0.1.x, the names listed in each module's `__all__` and their arguments do not change.
+
 ## Tests
 
 ```
@@ -60,7 +81,8 @@ pip install "./psf-verify[test]"
 PSF_VERIFY_NOTEBOOK=<a checkout of psf-os-lab-notebook> pytest psf-verify/tests
 ```
 
-Without `PSF_VERIFY_NOTEBOOK` the tests that rebuild recorded circuits are skipped.
+Without `PSF_VERIFY_NOTEBOOK` the tests that rebuild recorded circuits are skipped. At 0.1.0: with the notebook,
+69 passed; without it, 25 passed and 44 skipped (the same from the sdist's `tests/`).
 
 The record tests read only these folders of the notebook (a full checkout is over 1 GB; these alone are enough):
 `results/ohm-ruler7-night-2026-11-30/or7`, `results/ohm-ruler5-night-2026-11-27/or5`,
