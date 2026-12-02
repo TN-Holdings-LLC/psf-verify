@@ -39,7 +39,7 @@ calculation of every moved part is unchanged; each file names its source and com
 1. Same circuits: 146 recorded check circuits rebuilt gate-identical (7 record folders).
 2. Same numbers: the ruler nights 11-25 to 12-01 (scores3, scores4, scores5, qubits.csv), the twin-2026-11-13 cards
    and the os2d-2026-11-04 flags re-scored from the raw counts, no difference to 1e-9 and no word changed.
-3. Reproduce with psf-os 0.4: to come with psf-os 0.4.
+3. Reproduce with psf-os 0.4: passed (100 of 100 SAME, gates 4 of 4, with psf-os 0.4.0).
 4. Second hand: 11-27, 11-30 and 12-01 agree with the independent checks of those nights, every value.
 5. A stranger's trial from the wheel alone (Python 3.11 and 3.13, no psf-os): passed.
 

@@ -24,7 +24,7 @@ What it does not do:
 The backend has to run each circuit as sent (no pass that cancels a mirror) and return counts per circuit. Nothing in
 it assumes heavy-hex; its tests are on IBM Heron records of
 [psf-os-lab-notebook](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook). It never imports
-[psf-os](https://github.com/TN-Holdings-LLC/psf-os); psf-os 0.4 will depend on it.
+[psf-os](https://github.com/TN-Holdings-LLC/psf-os); psf-os 0.4 depends on it.
 
 ## Quick start
 
@@ -94,7 +94,7 @@ psf-verify 0.1.0 is released when the five conditions of its design (the noteboo
 |---|---|---|---|
 | 1 | **Same circuits**: the check circuits psf-verify builds are gate-identical to the ones sent | 146 recorded check circuits rebuilt gate-identical from 7 record folders (three ruler nights, two twin jobs, a daily job, the 3D lattices); `build.checks` rebuilds every one of them with the finishing level recorded. Left out, with the reason above: `os2d-2026-11-04` (no circuit files) and three hexagonal mirrors built from a logical circuit | `tests/test_records.py`, `tests/test_plan.py` |
 | 2 | **Same numbers**: the recount gives every committed score to 1e-9, with the same words | The five ruler nights 11-25 to 12-01: `scores3.json` (5 nights), `scores4.json` (11-26), `scores5.json` (3 nights) and `qubits.csv` (4 nights), no difference; the cards and twin rows of `twin-2026-11-13` (2 jobs); the floor, mirror and flag rule of `os2d-2026-11-04`; the 11-25 answers sealed byte for byte | `tests/test_recount_records.py` |
-| 3 | **Reproduce**: the notebook's `reproduce.py` with psf-os 0.4 and psf-verify 0.1, every result SAME | Not yet: needs psf-os 0.4, which will depend on psf-verify | |
+| 3 | **Reproduce**: the notebook's `reproduce.py` with psf-os 0.4 and psf-verify 0.1, every result SAME | Passed on 2026-12-02: psf-os 0.4.0 and psf-verify 0.1.0 installed as their Quick starts say, `reproduce.py --gate-hash` at the notebook's 1b378fe6: 100 of 100 SAME, the rebuilt gates the same in 4 of 4; psf-os's own tests 366 passed (not slow) | the notebook's `docs/REPRODUCE.md` |
 | 4 | **Second hand**: an independent recount agrees | Nights 11-27, 11-30 and 12-01: psf-verify's recount against the independent check of each night, every value equal (about 900 to 1 100 numbers and 350 to 390 words a night); the only differences were the independent check's shortened sentences of one reading table | the notebook's `notes/verify_2026-11-27/`, `notes/verify_2026-11-30/`, `notes/verify_2026-12-01/` |
 | 5 | **A stranger's trial**: the Quick start passes in an empty environment without psf-os | Passed on 2026-12-02: the wheel alone in new empty environments (Python 3.11 and 3.13, 4 vCPUs), the example run twice with the same values, the tests without the notebook passing; every example of `docs/api.md` ran, and every exception it names was raised as described | |
 
