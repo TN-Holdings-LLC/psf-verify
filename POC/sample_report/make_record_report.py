@@ -98,6 +98,9 @@ def main(nb, out):
     nread = sum(1 for c in s3j["cells"].values() if c["W"] == "READS")
     L += ["", "How to read it:", "",
           f"- Headline: {nread} of {len(s3j['cells'])} cells read (raw W ratio at or below 0.5).",
+          "- Words: READS when the raw W's ratio is at or below 0.5; a ruler AGREES when its d (the ruler's W minus "
+          "the exact W) lies within its t width (the 97.5 % t quantile times its SE, from the cell's 7 or 9 pairs), "
+          "and DIFFERS otherwise. With many cells, a few DIFFERS come from shot noise alone.",
           "- Essential: the device's raw W sits above the exact W in every cell at t = 3 and 4 (the excess column); "
           "the ruler carried inside the job (de: the string mirrors with the readout's half put back) takes that "
           "excess down to within its width (AGREES); the readout alone (e) does not (DIFFERS at t >= 3). Read "

@@ -21,6 +21,7 @@
 How to read it:
 
 - Headline: 9 of 9 cells read (raw W ratio at or below 0.5).
+- Words: READS when the raw W's ratio is at or below 0.5; a ruler AGREES when its d (the ruler's W minus the exact W) lies within its t width (the 97.5 % t quantile times its SE, from the cell's 7 or 9 pairs), and DIFFERS otherwise. With many cells, a few DIFFERS come from shot noise alone.
 - Essential: the device's raw W sits above the exact W in every cell at t = 3 and 4 (the excess column); the ruler carried inside the job (de: the string mirrors with the readout's half put back) takes that excess down to within its width (AGREES); the readout alone (e) does not (DIFFERS at t >= 3). Read together, as the declaration's table writes it, this points to a shrink in the gates that the string mirrors carry, not to the readout alone.
 - Nothing was corrected: the rulers are read beside the raw values, never used to change them.
 

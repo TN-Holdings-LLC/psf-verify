@@ -47,7 +47,8 @@ given job's result can be trusted. The software is [psf-verify](../README.md) 0.
   are on IBM Heron records only.
 - **Simulated values depend on the machine** in their last digits, and a simulator holds only the noise its model
   writes down.
-- **A few DIFFERS words come from noise alone** when there are many cells.
+- **A few differences come from shot noise alone**: when many circuits or cells are compared, some will differ from
+  their exact values by more than their error bars without any device effect.
 
 ## Running on a device: your account, your run
 
@@ -58,8 +59,12 @@ anywhere. SamplerV2 runs with dynamical decoupling and twirling off, so that the
 
 ## Try it (a simulator, no account)
 
+`POC/` came after the 0.1.0 release: the tag `v0.1.0` does not hold it. Clone the repository's main branch (or the
+first release tag after 0.1.0, once there is one):
+
 ```bash
-git clone --branch v0.1.0 https://github.com/TN-Holdings-LLC/psf-verify.git
+git clone https://github.com/TN-Holdings-LLC/psf-verify.git
+python3 -m venv venv && . venv/bin/activate
 pip install "./psf-verify[examples]"
 cd psf-verify
 python POC/run_poc.py POC/sample_input/ising12_fakefez.qpy --answers POC/sample_input/ising12_answers.json --out poc_out
@@ -67,22 +72,38 @@ python POC/run_poc.py POC/sample_input/ising12_fakefez.qpy --answers POC/sample_
 
 The sample input is the README example's 12-qubit Ising quench compiled by Qiskit for FakeFez
 (`POC/make_sample_input.py` makes it again). The run uses Aer with FakeFez's noise model (a local copy of a device's
-properties) and takes about a minute on a laptop; it writes `poc_out/report.md` and `poc_out/report.json`.
-Options: `--backend fake_marrakesh` (any fake device of qiskit-ibm-runtime), `--shots`, `--seed`, `--title`. On a
-device: `--backend ibm_<name> --device-run`, with your own saved account.
+properties); it took 12 s on an 8-vCPU machine and about a minute on a 2-CPU one, and writes `poc_out/report.md` and
+`poc_out/report.json`. Options: `--backend fake_marrakesh` (any fake device of qiskit-ibm-runtime), `--shots`,
+`--seed`, `--title`. On a device: `--backend ibm_<name> --device-run`, with your own saved account.
+
+**The answers file** (optional) maps each circuit's name in the QPY file to the exact <Z> of its measured qubits,
+keyed by **physical** qubit (as the compiled circuit measures them) or given as a list in classical-bit order (the first three of twelve shown):
+
+```json
+{"ising12": {"0": -0.106, "1": -0.075, "2": 0.078, "...": "..."}}
+{"ising12": [-0.106, -0.075, 0.078, "..."]}
+```
+
+(`POC/sample_input/ising12_answers.json` is a full example.) Without answers, your circuit itself is not judged and
+the card holds the floor, the mirror and the twin.
+
+**The quantity you care about** (a magnetisation, a correlation) is not yet an input of `run_poc.py`: `report.json`
+carries the raw counts and every measured qubit's <Z>, from which we compute it, raw, for the report. A way to pass
+it to the card is planned.
 
 **Any compiler's output takes the same checks.** `POC/examples/three_compilers.py` compiles one circuit with Qiskit,
 TKET and BQSKit, adds the same checks to each output and runs them on a noisy simulator. It shows that the checks do
-not depend on the compiler; it does not rank the compilers.
+not depend on the compiler; it does not rank the compilers. It needs two more packages:
+`pip install pytket pytket-qiskit bqskit`, then `python POC/examples/three_compilers.py`.
 
 ## A proof-of-concept evaluation
 
-1. Fill in the request form (`psf_verify_poc_request_form.docx`): your circuits' shape, the compiler, the device, who
+1. Fill in the request form (`POC/psf_verify_poc_request_form.docx`, in this folder): your circuits' shape, the compiler, the device, who
    runs the jobs, and what you want to know.
 2. If your circuits are sensitive, we send a mutual NDA first (the template is in psf-os's POC folder:
    [`psf_zero_nda_template.pdf`](https://github.com/TN-Holdings-LLC/psf-os/blob/main/POC/psf_zero_nda_template.pdf)).
 3. We fix in writing what is checked and what is reported before anything runs.
-4. The result comes back in the report template (`psf_verify_poc_report_template.docx`): the headline number next to
+4. The result comes back in the report template (`POC/psf_verify_poc_report_template.docx`): the headline number next to
    the essential one, and the limits.
 
 The two templates are made by `node POC/make_poc_docs.js POC` (the docx npm package), as psf-os's.

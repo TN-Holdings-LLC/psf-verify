@@ -42,7 +42,28 @@ LIMITS = [
     "IBM Heron records only.",
     "A simulator's values depend on the machine and on the numpy and scipy versions in their last digits; and a "
     "simulator holds only the noise its model writes down.",
-    "With many cells, a few DIFFERS words come from shot noise alone (the lab notebook's dry7: 5 to 7 % of 60 cells).",
+    "When many circuits or cells are compared, a few will differ from their exact values by more than their error "
+    "bars from shot noise alone (in the lab notebook's noise-free dry runs, 5 to 7 % of 60 cells).",
+]
+
+HOW_TO_READ = [
+    "**READS / DOES NOT READ** (with an exact answer): the result reads when its mean square error is at most half "
+    "the exact pattern's mean square, the level a pure shrink reaches at r = 1 - 1/sqrt(2) = 0.293.",
+    "**r** is the share of the exact pattern the device kept (1 = all, 0 = none), fitted over the measured qubits; "
+    "**the rest** is the part of the error a pure shrink does not explain (a bent pattern, not a smaller one).",
+    "**The Clifford twin** is your circuit with its rotation angles rounded to multiples of pi/2, run in the same job; "
+    "its exact answer is computed classically, so **r_twin** says what share the device keeps on a circuit of your "
+    "circuit's shape and size even when your own exact answer is unknown. Where both are known, read r beside r_twin: "
+    "close values say the twin stands in well for your circuit on this device; far apart, it does not.",
+    "**Floor and mirror**: both are 1 without noise. The floor is your circuit without its non-diagonal one-qubit "
+    "gates (what the readout and the CZ layers lose); the mirror runs your circuit and then its inverse (what the "
+    "gates lose over twice the circuit). No level is declared safe: they are reported, never turned into a verdict.",
+    "**Flagged qubits**: a qubit is flagged when its floor minus its mirror exceeds the line, the median of that "
+    "difference over the measured qubits plus five robust standard deviations (at least 0.05): a qubit that loses "
+    "much more on the mirror than the others.",
+    "**The twin's caveat** cites a case from the lab notebook (a Hubbard-model circuit, interaction U = 4, after 6 "
+    "steps) where the twin promised more than the circuit gave: r_twin is reliable only when the device's error on "
+    "the circuit is mostly a shrink.",
 ]
 
 
@@ -139,13 +160,19 @@ def card_lines(lab, card, entry):
     L.append(f"| floor | mean <Z> {card['floor_mean']:.3f} (exact 1) | the circuit without its non-diagonal "
              f"one-qubit gates: the readout and the CZ layers' damage, without the signal's travel |")
     fl = card["mirror_flags"]
+    line = "" if fl.get("line") is None else f" (floor minus mirror above the line {fl['line']:.3f})"
     L.append(f"| mirror | mean <Z> {card['mirror_mean']:.3f} (exact 1) | U then U-dagger: flagged qubits "
-             f"{fl['qubits']} (below the line {fl['line']:.3f}); blind to errors that cancel |")
+             f"{fl['qubits']}{line}; blind to errors that cancel |")
     t = card.get("twin")
     if t:
-        L.append(f"| Clifford twin | **{t['reads']}**, r_twin {t['r_twin']:.3f} (line {t['line']:.3f}) | "
-                 f"{'its exact pattern is flat (all +1): it carries no shape' if entry.get('twin_flat') else 'the same gates with angles rounded to pi/2, run in the same job'}; "
-                 f"{t['caveat']} |")
+        if t.get("r_twin") is None:
+            L.append("| Clifford twin | r_twin not defined | the twin's exact pattern is all 0 (a circuit that starts "
+                     "from a superposition, for example): it carries no pattern to keep, so it says nothing here |")
+        else:
+            what = ("its exact pattern is flat (all +1): it carries no shape" if entry.get("twin_flat") else
+                    "the same gates with angles rounded to pi/2, run in the same job")
+            L.append(f"| Clifford twin | **{t['reads']}**, r_twin {t['r_twin']:.3f} (line {t['line']:.3f}) | "
+                     f"{what}; {t['caveat']} |")
     L.append("")
     return L
 
@@ -218,6 +245,7 @@ def main(argv=None):
         c = recount.card(plan, counts, answers=answers.get(lab), label=lab)
         cards[lab] = c
         lines += card_lines(lab, c, entry[lab])
+    lines += ["## How to read the cards", ""] + [f"- {x}" for x in HOW_TO_READ] + [""]
     lines += ["## Limits", ""] + [f"- {x}" for x in LIMITS] + [""]
     lines += ["## The job", "", f"{len(names)} circuits: " + ", ".join(f"`{n}`" for n in names), ""]
     report.update(manifest=plan.manifest, counts=counts, cards=cards)

@@ -14,7 +14,7 @@
 - `POC/make_poc_docs.js`: the request form and report template (docx), made as psf-os's.
 - `POC/examples/three_compilers.py`: one circuit compiled by Qiskit, TKET and BQSKit, the same checks added to each
   output, run on a noisy simulator; not a ranking.
-- `tests/test_poc.py` (4 tests; with the notebook 73 passed, without it 29 passed and 44 skipped). No computation of
+- `tests/test_poc.py` (5 tests; with the notebook 74 passed, without it 30 passed and 44 skipped). No computation of
   the package changed.
 
 ## 0.1.0 (unreleased)

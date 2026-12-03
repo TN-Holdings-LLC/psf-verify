@@ -96,3 +96,29 @@ def test_a_device_run_needs_the_flag(tmp_path):
         qpy.dump([qc], fh)
     with pytest.raises(SystemExit, match="--device-run"):
         _run_poc().main([str(qf), "--out", str(tmp_path / "o"), "--backend", "ibm_fez"])
+
+
+@need
+def test_run_poc_with_a_twin_whose_exact_pattern_is_all_zero(tmp_path):
+    """The workplace VS's circuit of 2026-12-03 (sx first, a CZ chain, small RZ): the twin's exact <Z> are all 0, so
+    r_twin is not defined; the report says so instead of stopping."""
+    from qiskit import QuantumCircuit, qpy
+    from qiskit.transpiler import generate_preset_pass_manager
+    from qiskit_ibm_runtime.fake_provider import FakeFez
+    qc = QuantumCircuit(5, name="vs_small")
+    for q in range(5):
+        qc.sx(q)
+    for _ in range(2):
+        for q in range(4):
+            qc.cz(q, q + 1)
+        for q in range(5):
+            qc.rz(0.3 + 0.1 * q, q)
+            qc.sx(q)
+    qc.measure_all()
+    c = generate_preset_pass_manager(optimization_level=1, backend=FakeFez(), seed_transpiler=7).run(qc)
+    qf = tmp_path / "vs_small.qpy"
+    with open(qf, "wb") as fh:
+        qpy.dump([c], fh)
+    out = tmp_path / "out"
+    assert _run_poc().main([str(qf), "--out", str(out), "--shots", "200"]) == 0
+    assert "r_twin not defined" in open(out / "report.md").read()
