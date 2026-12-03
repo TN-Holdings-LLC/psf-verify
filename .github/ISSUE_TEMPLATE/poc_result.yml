@@ -1,0 +1,67 @@
+name: POC result
+description: Send the report.json of a psf-verify POC run; it is recounted automatically and answered in a comment.
+title: "POC result"
+labels: ["poc-result"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** You do not need to give your name or affiliation. For anything you would rather
+        not post in public, write to love.os.architect@proton.me instead.
+
+        When the issue is opened (or edited), a workflow takes your report.json, rebuilds its cards with psf-verify
+        from the counts in the same file, and answers in one comment. It checks only that the report's numbers follow
+        from those counts; it does not check that the counts came from a device.
+  - type: textarea
+    id: report
+    attributes:
+      label: report.json
+      description: |
+        Drag the report.json that POC/run_poc.py wrote into this field (an attached file). A report is 30 to 63 KB,
+        which can pass an issue's limit of 65 536 characters, so attaching the file is the usual way. If GitHub does
+        not take a .json file, rename it to report.json.txt and attach that. A short report can instead be pasted
+        here between a line ```json and a line ```.
+    validations:
+      required: true
+  - type: input
+    id: machine
+    attributes:
+      label: Machine
+      description: Where the job ran, for example ibm_fez or a simulator (optional).
+    validations:
+      required: false
+  - type: textarea
+    id: circuit
+    attributes:
+      label: The circuit
+      description: What the circuit is, in a line or two (optional).
+    validations:
+      required: false
+  - type: textarea
+    id: use
+    attributes:
+      label: What did you want to use it for?
+      description: Optional.
+    validations:
+      required: false
+  - type: textarea
+    id: readable
+    attributes:
+      label: Could you read the result?
+      description: Was the report clear? Optional.
+    validations:
+      required: false
+  - type: textarea
+    id: trouble
+    attributes:
+      label: Where did you get stuck?
+      description: Optional.
+    validations:
+      required: false
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Public issue
+      options:
+        - label: I understand that this issue and the attached report are public.
+          required: true

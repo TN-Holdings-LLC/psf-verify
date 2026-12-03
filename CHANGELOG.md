@@ -17,6 +17,22 @@
 - `tests/test_poc.py` (5 tests; with the notebook 74 passed, without it 30 passed and 44 skipped). No computation of
   the package changed.
 
+### Sending a POC result (home's instruction f of 2026-12-03)
+
+- `POC/check_report.py`: a POC report's cards rebuilt from its own `manifest` and `counts` and compared with its
+  `cards` (exit 0 the same, 1 differs, 2 cannot be read; Markdown for an issue comment). It says in every answer that
+  it checks only that the numbers follow from the counts, not that the counts came from a device. The input is not
+  trusted (5 MB, JSON only, labels reduced to safe characters).
+- `POC/fetch_report.py`: the report taken from an issue body (the first github.com/user-attachments link, redirects
+  only to GitHub's hosts, 5 MB; or the first ```json block).
+- `.github/ISSUE_TEMPLATE/poc_result.yml` and `config.yml`: the form (label `poc-result`), a public-issue notice, the
+  contact address for anything private.
+- `.github/workflows/poc_check.yml`: on an issue with the label `poc-result` (opened or edited), the recount and one
+  comment (rewritten on an edit) with one of the labels `recount-match`, `recount-differs`, `recount-unreadable`;
+  `contents: read` and `issues: write` only, no secrets, the issue body passed through an environment variable.
+- `POC/README.md`: a section on sending a result. `tests/test_check_report.py` (6 tests). No computation of the package
+  changed.
+
 ## 0.1.0 (2026-12-02)
 
 The first release. psf-verify gathers the parts of psf-os 0.3.3 and of the lab notebook that build checks made of the
