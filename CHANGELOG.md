@@ -17,7 +17,7 @@
 - `tests/test_poc.py` (5 tests; with the notebook 74 passed, without it 30 passed and 44 skipped). No computation of
   the package changed.
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-02)
 
 The first release. psf-verify gathers the parts of psf-os 0.3.3 and of the lab notebook that build checks made of the
 user's own compiled circuit and read them back from the raw counts, so that they can be used without psf-os. The
