@@ -7,7 +7,7 @@ Author: The Architect. Workplace Claude, 2026-12-03 (home's instruction 2026-12-
 The issue body comes from the environment variable ISSUE_BODY (never from the command line or a shell expansion).
 1. If the body holds a link that starts with https://github.com/user-attachments/files/ (an attached file), the first
    such link is fetched: https only; redirects followed only to GitHub's own hosts (ALLOWED_HOSTS); at most 5 MB;
-   60 s per request. Nothing else in the body is fetched, and the attachment's file name is not used.
+   60 s per request; only inside GitHub Actions (or with PSF_VERIFY_ALLOW_FETCH=1). Nothing else in the body is fetched, and the attachment's file name is not used.
 2. Otherwise the first ```json block of the body is taken.
 The bytes are written to --out as they are; POC/check_report.py then reads them (5 MB, JSON only). Exit 0 when a
 report was found, 2 with a one-line reason on standard output when not.
@@ -47,7 +47,15 @@ class _Redirects(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+def network_allowed():
+    """Fetching runs only inside GitHub Actions (or with PSF_VERIFY_ALLOW_FETCH=1), so that a local test or a dry run
+    of the workflow on a machine that must not reach GitHub never opens a connection."""
+    return os.environ.get("GITHUB_ACTIONS") == "true" or os.environ.get("PSF_VERIFY_ALLOW_FETCH") == "1"
+
+
 def fetch(url):
+    if not network_allowed():
+        raise ValueError("fetching is off outside GitHub Actions (set PSF_VERIFY_ALLOW_FETCH=1 to allow)")
     if not host_allowed(url):
         raise ValueError("not a GitHub attachment link")
     opener = urllib.request.build_opener(_Redirects)
