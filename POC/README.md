@@ -96,6 +96,24 @@ TKET and BQSKit, adds the same checks to each output and runs them on a noisy si
 not depend on the compiler; it does not rank the compilers. It needs two more packages:
 `pip install pytket pytket-qiskit bqskit`, then `python POC/examples/three_compilers.py`.
 
+## Sending your result (a public issue, recounted automatically)
+
+If you ran the POC and are willing to share the result, open an issue with the form **POC result** and attach the
+`report.json` that `run_poc.py` wrote (drag the file into the form's report field; a report is 30 to 63 KB, more than
+an issue's text usually holds). A workflow then rebuilds the cards with psf-verify from this repository's main branch
+and answers in one comment, with one of the labels `recount-match`, `recount-differs` or `recount-unreadable`.
+
+- **What it checks**: that every card in the report follows from the `manifest` and `counts` written in the same
+  report (`POC/check_report.py`; the words exactly, whole numbers exactly, other numbers to the report's rounding).
+- **What it does not check**: that the counts came from a device, or from the device the report names. The exact
+  answers are taken from the report as written, and the Clifford twin's row is not recounted (it needs the twin
+  circuit, which the report does not carry).
+- **The issue is public.** You do not need to give a name or an affiliation, and the report holds no account
+  information (`run_poc.py` writes no key). Anything you would rather not post in public goes to
+  love.os.architect@proton.me.
+- To run the same recount yourself: `python POC/check_report.py poc_out/report.json` (exit 0 the same, 1 differs, 2
+  cannot be read).
+
 ## A proof-of-concept evaluation
 
 1. Fill in the request form (`POC/psf_verify_poc_request_form.docx`, in this folder): your circuits' shape, the compiler, the device, who
