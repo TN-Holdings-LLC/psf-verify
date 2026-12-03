@@ -1,0 +1,45 @@
+# Acknowledge a POC request (the form .github/ISSUE_TEMPLATE/poc_request.yml, label poc-request) with one fixed
+# comment. The issue's title and body are never read: the comment is the same text for every request. It is written
+# once per issue (a comment carrying the marker below stops a second one). No secrets; the token can write issues and
+# nothing else.
+name: POC request acknowledgement
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  ack:
+    if: contains(github.event.issue.labels.*.name, 'poc-request')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Comment once
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const marker = '<!-- psf-verify-poc-request-ack -->';
+            // [OWNER] the reply time below (7 days) is to be confirmed by the owner
+            const body = [
+              marker,
+              'Thank you: your POC request has been received.',
+              '',
+              '- A person will reply here within 7 days.',
+              '- If you answered that something is confidential, please write to love.os.architect@proton.me ' +
+                'and keep the confidential part out of this issue (it is public).',
+              '- How a POC runs: [POC/README.md](https://github.com/TN-Holdings-LLC/psf-verify/blob/main/POC/README.md). ' +
+                'What is checked and what is reported is fixed in writing before anything runs.',
+              '',
+              'This is an automatic message; it does not read what you wrote.',
+            ].join('\n');
+            const {owner, repo} = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, {owner, repo, issue_number});
+            const done = comments.some(c => c.user && c.user.login === 'github-actions[bot]' && c.body &&
+                                            c.body.startsWith(marker));
+            if (!done) {
+              await github.rest.issues.createComment({owner, repo, issue_number, body});
+            }

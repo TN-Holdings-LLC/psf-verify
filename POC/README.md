@@ -4,6 +4,9 @@
 and a Clifford twin), reads them back from the raw counts, and reports beside your result whether it can be read and
 how much of the signal the device kept.
 
+**[Ask for a POC (a form)](https://github.com/TN-Holdings-LLC/psf-verify/issues/new?template=poc_request.yml)** · **[Send a POC result (a form)](https://github.com/TN-Holdings-LLC/psf-verify/issues/new?template=poc_result.yml)** · confidential matters:
+love.os.architect@proton.me. Issues are public.
+
 This page is for research groups and companies who run their own circuits on IBM devices and want to know how far a
 given job's result can be trusted. The software is [psf-verify](../README.md) 0.1.0 (AGPL-3.0-only;
 [doi:10.5281/zenodo.24746207](https://doi.org/10.5281/zenodo.24746207)).
@@ -98,7 +101,8 @@ not depend on the compiler; it does not rank the compilers. It needs two more pa
 
 ## Sending your result (a public issue, recounted automatically)
 
-If you ran the POC and are willing to share the result, open an issue with the form **POC result** and attach the
+If you ran the POC and are willing to share the result, open an issue with the
+[POC result form](https://github.com/TN-Holdings-LLC/psf-verify/issues/new?template=poc_result.yml) and attach the
 `report.json` that `run_poc.py` wrote (drag the file into the form's report field; a report is 30 to 63 KB, more than
 an issue's text usually holds). A workflow then rebuilds the cards with psf-verify from this repository's main branch
 and answers in one comment, with one of the labels `recount-match`, `recount-differs` or `recount-unreadable`.
@@ -113,6 +117,19 @@ and answers in one comment, with one of the labels `recount-match`, `recount-dif
   love.os.architect@proton.me.
 - To run the same recount yourself: `python POC/check_report.py poc_out/report.json` (exit 0 the same, 1 differs, 2
   cannot be read).
+
+## How to ask for a POC
+
+There are two ways in.
+
+- **The POC request form** ([open it](https://github.com/TN-Holdings-LLC/psf-verify/issues/new?template=poc_request.yml)), a public issue, for universities and individuals: what you want to
+  check, the kind and size of your circuits (qubits, roughly how many CZ), the machine, whether anything is
+  confidential, and how you would like to be contacted. A workflow answers at once that the request was received; a
+  person answers within the time the reply states.
+- **E-mail**, love.os.architect@proton.me, for anything confidential: a company's circuits or results, a company's
+  name, a non-disclosure agreement. Please do not put these in an issue.
+
+Either way, what is checked and what is reported is fixed in writing before anything runs (step 3 below).
 
 ## A proof-of-concept evaluation
 

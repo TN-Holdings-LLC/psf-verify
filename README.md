@@ -23,6 +23,10 @@ What it does not do:
 - it cannot check a job after the fact: the check circuits have to be built before the job and run in it;
 - it never corrects a result with a check.
 
+**Try it, ask for a POC, send a result:** [ask for a proof of concept (a form)](https://github.com/TN-Holdings-LLC/psf-verify/issues/new?template=poc_request.yml) ·
+[send a POC result (a form; recounted automatically)](https://github.com/TN-Holdings-LLC/psf-verify/issues/new?template=poc_result.yml) · how to run it yourself: [`POC/README.md`](POC/README.md).
+Issues are public; confidential matters go to love.os.architect@proton.me.
+
 The backend has to run each circuit as sent (no pass that cancels a mirror) and return counts per circuit. Nothing in
 it assumes heavy-hex; its tests are on IBM Heron records of
 [psf-os-lab-notebook](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook). It never imports
@@ -139,10 +143,13 @@ request is merged before then. Papers are discussed case by case. Contact: love.
 
 ## Contact
 
-- Questions, POC results and comments on the design: open an issue at
-  https://github.com/TN-Holdings-LLC/psf-verify/issues (POC results with the "POC result" form, which recounts the
-  report automatically). Issues are public.
-- Confidential matters (a non-disclosure agreement, a commercial licence, a contract): love.os.architect@proton.me.
+- Ask for a proof of concept: [the POC request form](https://github.com/TN-Holdings-LLC/psf-verify/issues/new?template=poc_request.yml) (public; universities and individuals).
+- Send a POC result: [the POC result form](https://github.com/TN-Holdings-LLC/psf-verify/issues/new?template=poc_result.yml) (public; the report is recounted automatically and answered in a
+  comment).
+- Questions and comments on the design: an issue at https://github.com/TN-Holdings-LLC/psf-verify/issues. Issues are
+  public.
+- Confidential matters (confidential circuits or results, a company's name, a non-disclosure agreement, a commercial
+  licence, a contract): love.os.architect@proton.me.
 
 ## Licence
 
