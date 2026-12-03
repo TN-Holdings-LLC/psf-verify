@@ -43,6 +43,11 @@
 - `README.md` and `POC/README.md`: links straight to the two forms (near the top and in Contact; POC/README gains
   "How to ask for a POC", the form and e-mail). `poc_result.yml`: the paste instruction written without backticks
   (GitHub showed it broken).
+- After the workplace VS's second hand (23 broken reports and a reading of the workflow): the recount workflow's
+  fallback comment now carries the sentence on what is not checked, an empty answer file falls back to it too, and the
+  comment step runs unless the run was cancelled; the twin row reads "not recounted: the reported twin row is not
+  checked at all"; the shots rows lose their nested backticks; a manifest entry that names a qubit twice cannot be
+  read (exit 2); an attachment link may carry percent-encoded characters. `tests/test_check_report.py`: 7 tests.
 
 ## 0.1.0 (2026-12-02)
 

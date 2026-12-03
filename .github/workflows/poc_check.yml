@@ -69,6 +69,7 @@ jobs:
           fi
           python -c "import psf_verify; print('psf-verify', psf_verify.__version__)"
       - name: Comment and label
+        if: ${{ !cancelled() }}
         uses: actions/github-script@v7
         env:
           RECOUNT_CODE: ${{ steps.recount.outputs.code }}
@@ -77,12 +78,18 @@ jobs:
           script: |
             const fs = require('fs');
             const marker = '<!-- psf-verify-poc-check -->';
-            let body;
+            const fallback = marker + '\n### psf-verify recount\n\n**RECOUNT NOT POSSIBLE**\n\nThe recount stopped ' +
+              'before writing its answer; the maintainers will look at the workflow run.\n\n#### What this checks\n\n' +
+              'A recount checks only that the numbers in a report follow from the counts written in the same report. ' +
+              'It does not check that the counts came from a device, or from the device the report names.\n';
+            let body = '';
             try {
               body = fs.readFileSync(process.env.COMMENT_FILE, 'utf8');
             } catch (e) {
-              body = marker + '\n### psf-verify recount\n\n**RECOUNT NOT POSSIBLE**\n\nThe recount stopped before ' +
-                'writing its answer; the maintainers will look at the workflow run.\n';
+              body = '';
+            }
+            if (!body.trim()) {
+              body = fallback;
             }
             const code = process.env.RECOUNT_CODE;
             const label = {'0': 'recount-match', '1': 'recount-differs'}[code] || 'recount-unreadable';

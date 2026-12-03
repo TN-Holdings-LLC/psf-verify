@@ -125,6 +125,8 @@ def validate(rep, installed_version):
         m = e["measured"]
         if not isinstance(m, list) or not m or len(m) > MAX_QUBITS or not all(_is_int(q) and q >= 0 for q in m):
             raise Unreadable(f"manifest entry `{lab}`: `measured` is not a list of qubit numbers (1 to {MAX_QUBITS})")
+        if len(set(m)) != len(m):
+            raise Unreadable(f"manifest entry `{lab}`: `measured` names a qubit twice")
         edges = e.get("edges", [])
         if not isinstance(edges, list) or not all(isinstance(p, list) and len(p) == 2 and all(_is_int(q) for q in p)
                                                   for p in edges):
@@ -260,7 +262,7 @@ def recount(rep):
                 if e["label"] == lab or e.get("of") == lab:
                     total = sum(counts[e["label"]].values())
                     if total != shots:
-                        diffs.append((f"shots of `{safe(e['label'])}`", str(total) + " in the counts",
+                        diffs.append((f"shots of {safe(e['label'])}", str(total) + " in the counts",
                                       str(shots) + " in the report"))
         got = {k: v for k, v in reported.items() if k != "twin"}
         compare(card, got, "card", diffs)
@@ -274,7 +276,8 @@ def recount(rep):
     lines += ["| circuit | recount | twin row |", "|---|---|---|"]
     for lab in sorted(results):
         status, diffs = results[lab]
-        tw = "not recounted" if isinstance(cards.get(lab), dict) and "twin" in cards[lab] else "none"
+        tw = ("not recounted: the reported twin row is not checked at all"
+              if isinstance(cards.get(lab), dict) and "twin" in cards[lab] else "none")
         lines.append(f"| `{safe(lab)}` | {'the same' if status == 'same' else f'differs ({len(diffs)})'} | {tw} |")
     lines.append("")
     for lab in sorted(results):

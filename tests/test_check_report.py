@@ -92,3 +92,17 @@ def test_fetch_takes_only_github_attachments_or_a_json_block():
     data, where = fr.find(body)
     assert data == b'{"a": 1}' and "JSON block" in where
     assert fr.find("nothing here")[0] is None
+
+
+def test_twin_row_said_unchecked_and_doubled_qubit_unreadable():
+    code, md = _run(_sample())
+    assert "the reported twin row is not checked at all" in md
+    rep = _sample()
+    m = rep["manifest"][0]["measured"]
+    m[1] = m[0]
+    code, md = _run(rep)
+    assert code == 2 and "names a qubit twice" in md
+    rep = _sample()
+    rep["shots"] = 999
+    code, md = _run(rep)
+    assert "| `shots of ising12` |" in md and "shots of `" not in md  # no nested backticks

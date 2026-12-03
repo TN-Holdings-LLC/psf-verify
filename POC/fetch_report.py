@@ -21,7 +21,7 @@ import urllib.parse
 import urllib.request
 
 MAX_BYTES = 5 << 20  # 5 MB
-ATTACHMENT = re.compile(r"https://github\.com/user-attachments/files/\d+/[A-Za-z0-9._-]+")
+ATTACHMENT = re.compile(r"https://github\.com/user-attachments/files/\d+/[A-Za-z0-9._%-]+")
 JSON_BLOCK = re.compile(r"```json[ \t]*\r?\n(.*?)\r?\n```", re.S)
 # GitHub serves attachments from github.com and redirects to its storage. The storage host names below are a guess
 # (not measured from the workplace, which does not reach GitHub): home checks them on the first real issue.
