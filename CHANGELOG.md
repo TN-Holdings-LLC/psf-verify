@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+### Proof of concept (`POC/`, home's instruction of 2026-12-03)
+
+- `POC/README.md`: what psf-verify does for a client's own compiled circuits, what it needs, what it returns, the
+  limits, and that a device run is the client's own run on the client's own account (no key is handled).
+- `POC/run_poc.py`: a QPY file in, the checks added (`build.checks`), the job run on a fake device's noise model by
+  default (a real device only with `--backend ibm_<name> --device-run`), the cards and a report out (Markdown and
+  JSON, the headline beside the essential numbers). `POC/make_sample_input.py` makes its sample input.
+- `POC/sample_report/`: two sample reports, one from the lab notebook's sixth Ohm ruler night (ibm_fez, 2026-12-01)
+  read again by psf-verify alone (every number equal to the record's), one on a simulator.
+- `POC/make_poc_docs.js`: the request form and report template (docx), made as psf-os's.
+- `POC/examples/three_compilers.py`: one circuit compiled by Qiskit, TKET and BQSKit, the same checks added to each
+  output, run on a noisy simulator; not a ranking.
+- `tests/test_poc.py` (4 tests; with the notebook 73 passed, without it 29 passed and 44 skipped). No computation of
+  the package changed.
+
 ## 0.1.0 (unreleased)
 
 The first release. psf-verify gathers the parts of psf-os 0.3.3 and of the lab notebook that build checks made of the

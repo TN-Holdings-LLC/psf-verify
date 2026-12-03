@@ -1,0 +1,13 @@
+one circuit, three compilers, the same checks (simulation only: Aer with FakeFez's noise model, 1000 shots, seed 20261203); not a ranking
+
+qiskit 2.6.2: {'rz': 249, 'sx': 144, 'cz': 66, 'measure': 12, 'barrier': 1}, depth 66, compiled in 0.1 s; exact <Z> against the circuit's: largest difference 2.7e-15
+  measured physical qubits [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  card: READS, r 0.948, MSE 0.0009, agrees 10 of 12; floor 0.920, mirror 0.828 (flags []); twin READS, r_twin 0.901
+tket 2.18.5: {'rz': 309, 'sx': 204, 'cz': 66, 'measure': 12, 'x': 6, 'barrier': 1}, depth 91, compiled in 1.3 s; exact <Z> against the circuit's: largest difference 2.4e-15
+  measured physical qubits [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+  card: READS, r 0.984, MSE 0.0011, agrees 10 of 12; floor 0.932, mirror 0.839 (flags []); twin READS, r_twin 0.910
+bqskit 1.2.1: {'rz': 414, 'sx': 276, 'cz': 63, 'measure': 12, 'barrier': 1}, depth 78, compiled in 7.9 s; exact <Z> against the circuit's: largest difference 6.8e-08
+  measured physical qubits [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  card: READS, r 1.007, MSE 0.0005, agrees 12 of 12; floor 0.928, mirror 0.838 (flags []); twin READS, r_twin 0.929
+
+simulation 195.4 s. The numbers differ because the outputs differ (gate counts, placement); each output carries its own checks, which is the point.
