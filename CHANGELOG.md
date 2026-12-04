@@ -33,6 +33,22 @@
 - `POC/README.md`: a section on sending a result. `tests/test_check_report.py` (6 tests). No computation of the package
   changed.
 
+### Asking for a POC (home's instruction a of 2026-12-04)
+
+- `.github/ISSUE_TEMPLATE/poc_request.yml`: the POC request form (label `poc-request`; public, for universities and
+  individuals; what to check, the circuits' kind and size, the machine, whether anything is confidential, how to be
+  contacted; a required public-issue box).
+- `.github/workflows/poc_request_ack.yml`: one fixed comment on a new request (reply within 7 days, e-mail for anything
+  confidential, how a POC runs); it never reads the issue's text, writes once per issue, and has `issues: write` only.
+- `README.md` and `POC/README.md`: links straight to the two forms (near the top and in Contact; POC/README gains
+  "How to ask for a POC", the form and e-mail). `poc_result.yml`: the paste instruction written without backticks
+  (GitHub showed it broken).
+- After the workplace VS's second hand (23 broken reports and a reading of the workflow): the recount workflow's
+  fallback comment now carries the sentence on what is not checked, an empty answer file falls back to it too, and the
+  comment step runs unless the run was cancelled; the twin row reads "not recounted: the reported twin row is not
+  checked at all"; the shots rows lose their nested backticks; a manifest entry that names a qubit twice cannot be
+  read (exit 2); an attachment link may carry percent-encoded characters. `tests/test_check_report.py`: 7 tests.
+
 ## 0.1.0 (2026-12-02)
 
 The first release. psf-verify gathers the parts of psf-os 0.3.3 and of the lab notebook that build checks made of the

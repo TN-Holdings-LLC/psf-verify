@@ -20,7 +20,8 @@ body:
         Drag the report.json that POC/run_poc.py wrote into this field (an attached file). A report is 30 to 63 KB,
         which can pass an issue's limit of 65 536 characters, so attaching the file is the usual way. If GitHub does
         not take a .json file, rename it to report.json.txt and attach that. A short report can instead be pasted
-        here between a line ```json and a line ```.
+        here as a fenced code block marked json (a line of three backticks followed by the word json before the
+        report, and a line of three backticks after it).
     validations:
       required: true
   - type: input

@@ -1,0 +1,59 @@
+name: POC request
+description: Ask for a psf-verify proof of concept on your own circuits (public; for universities and individuals).
+title: "POC request"
+labels: ["poc-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Do not write confidential circuits, results or a company's name here: send those to
+        love.os.architect@proton.me instead. You do not need to give your name or affiliation.
+
+        What psf-verify does and what a POC involves: [POC/README.md](https://github.com/TN-Holdings-LLC/psf-verify/blob/main/POC/README.md).
+        What is checked and what is reported is fixed in writing before anything runs.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What do you want to check?
+      description: In a few lines, for example how far one job's result can be trusted, or whether a circuit reads on a device.
+    validations:
+      required: true
+  - type: textarea
+    id: circuits
+    attributes:
+      label: Your circuits
+      description: The kind of circuit and its size (number of qubits, roughly how many CZ gates), as far as it can be public.
+    validations:
+      required: true
+  - type: input
+    id: machine
+    attributes:
+      label: Machine
+      description: An IBM device's name, a simulator, or another vendor's device.
+    validations:
+      required: false
+  - type: dropdown
+    id: confidential
+    attributes:
+      label: Is anything about the circuits or results confidential?
+      options:
+        - "No"
+        - "Yes (I will write by e-mail)"
+    validations:
+      required: true
+  - type: dropdown
+    id: contact
+    attributes:
+      label: How would you like to be contacted?
+      options:
+        - In this issue
+        - By e-mail (please write to love.os.architect@proton.me)
+    validations:
+      required: true
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Public issue
+      options:
+        - label: I understand that this issue is public.
+          required: true
