@@ -36,6 +36,10 @@ given job's result can be trusted. The software is [psf-verify](../README.md) 0.
 - **The cards and a report** (`report.md`, `report.json`): per circuit, whether it reads (with the exact answer), the
   share of the exact pattern kept (r) and what a pure shrink does not explain, the floor and the mirror (with the
   qubits where the signal is lost), and the twin's verdict; then the limits.
+- **The cost of checking**, one line at the top of the report (and `cost_of_checking` in `report.json`): the circuits
+  the checks add and how many times your circuits that is, the shots added, and the seconds by the charge formula
+  (2.6 + 0.000269 x circuits x shots) with and without the checks. For the sample input: 3 circuits added (4 in the
+  job, 4 times your 1), 3 000 shots added at 1 000 per circuit, 3.7 s with the checks and 2.9 s without.
 - Two sample reports are in [`sample_report/`](sample_report/): one from a real device job of the lab notebook (ibm_fez,
   2026-12-01, read again by psf-verify alone) and one on a simulator.
 
