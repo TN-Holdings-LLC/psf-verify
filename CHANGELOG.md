@@ -48,6 +48,8 @@
   comment step runs unless the run was cancelled; the twin row reads "not recounted: the reported twin row is not
   checked at all"; the shots rows lose their nested backticks; a manifest entry that names a qubit twice cannot be
   read (exit 2); an attachment link may carry percent-encoded characters. `tests/test_check_report.py`: 7 tests.
+- The acknowledgement says the reply comes here or by e-mail, as chosen in the form (the workplace VS's second hand,
+  2026-12-04).
 
 ## 0.1.0 (2026-12-02)
 

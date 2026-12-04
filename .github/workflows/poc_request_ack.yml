@@ -27,7 +27,7 @@ jobs:
               marker,
               'Thank you: your POC request has been received.',
               '',
-              '- A person will reply here within 7 days.',
+              '- A person will reply within 7 days, here or by e-mail, as you chose in the form.',
               '- If you answered that something is confidential, please write to love.os.architect@proton.me ' +
                 'and keep the confidential part out of this issue (it is public).',
               '- How a POC runs: [POC/README.md](https://github.com/TN-Holdings-LLC/psf-verify/blob/main/POC/README.md). ' +
