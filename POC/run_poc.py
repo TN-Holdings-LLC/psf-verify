@@ -117,6 +117,39 @@ def run_device(name, circuits, shots):
     return backend, out, job.job_id()
 
 
+def charge_seconds(circuits, shots):
+    """The project's charge formula: 2.6 s per job + 0.000269 s per circuit and shot."""
+    return 2.6 + 0.000269 * circuits * shots
+
+
+def cost_of_checking(n_user, n_total, shots):
+    """What the checks add to the job: circuits (and how many times the user's), shots, and the seconds by the charge
+    formula with and without the checks. Reported beside the cards; it changes none of them."""
+    added = n_total - n_user
+    return dict(user_circuits=n_user, circuits_with_checks=n_total, circuits_added=added,
+                times_the_user_circuits=round(n_total / n_user, 3) if n_user else None,
+                shots_per_circuit=shots, shots_added=added * shots,
+                seconds_with_checks=round(charge_seconds(n_total, shots), 1),
+                seconds_without_checks=round(charge_seconds(n_user, shots), 1),
+                formula="2.6 + 0.000269 x circuits x shots")
+
+
+def _n(x):
+    """A number for the report's text: thousands apart by a space (3 000), whole ratios without decimals."""
+    if isinstance(x, float) and x.is_integer():
+        x = int(x)
+    return f"{x:,}".replace(",", " ") if isinstance(x, int) else f"{x:g}"
+
+
+def cost_line(c):
+    return (f"**The cost of checking:** {_n(c['circuits_added'])} circuits added for the checks "
+            f"({_n(c['circuits_with_checks'])} in the job, {_n(c['times_the_user_circuits'])} times your "
+            f"{_n(c['user_circuits'])}), {_n(c['shots_added'])} shots added at {_n(c['shots_per_circuit'])} per "
+            f"circuit; "
+            f"{c['seconds_with_checks']} s by the charge formula ({c['formula']}), "
+            f"{c['seconds_without_checks']} s without the checks.")
+
+
 def r3(x):
     return None if x is None else round(float(x), 3)
 
@@ -235,12 +268,13 @@ def main(argv=None):
     counts = dict(zip(names, counts_list))
     entry = {e["label"]: e for e in plan.manifest}
     cards = {}
+    report["cost_of_checking"] = cost_of_checking(len(labels), len(names), a.shots)
     lines = [f"# {a.title}", "",
              f"Written {report['written']}. Input `{report['input']}`: {len(labels)} circuit(s), {a.shots} shots, "
              f"{report['note'] if report['simulation'] else 'device ' + a.backend + ', job ' + report['job_id']}.",
              f"psf-verify {psf_verify.__version__}, Qiskit {qiskit.__version__}, Aer {qiskit_aer.__version__}.", "",
              "Every number below is raw: nothing is corrected. A headline number is always shown beside the number "
-             "that says what it is made of.", "", "## Circuits", ""]
+             "that says what it is made of.", "", cost_line(report["cost_of_checking"]), "", "## Circuits", ""]
     for lab in labels:
         c = recount.card(plan, counts, answers=answers.get(lab), label=lab)
         cards[lab] = c

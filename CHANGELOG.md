@@ -51,6 +51,14 @@
 - The acknowledgement says the reply comes here or by e-mail, as chosen in the form (the workplace VS's second hand,
   2026-12-04).
 
+### The cost of checking (home's instruction i of 2026-12-04, plan E-4)
+
+- `POC/run_poc.py`: the report starts with one line on the cost of checking (circuits added and how many times the
+  user's, shots added, seconds by the charge formula with and without the checks); `report.json` gains the new key
+  `cost_of_checking` (no existing key changes; the cards and words are unchanged). `check_report.py` reads reports
+  with or without the key. `tests/test_check_report.py` and `tests/test_poc.py`: the key's numbers and that a report
+  holding it recounts the same.
+
 ## 0.1.0 (2026-12-02)
 
 The first release. psf-verify gathers the parts of psf-os 0.3.3 and of the lab notebook that build checks made of the

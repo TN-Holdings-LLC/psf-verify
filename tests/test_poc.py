@@ -55,6 +55,9 @@ def test_run_poc_makes_a_report(tmp_path):
     assert {"floor_mean", "mirror_mean", "twin"} <= set(card)
     text = open(out / "report.md").read()
     assert "## Limits" in text and "nothing is corrected" in text
+    cost = rep["cost_of_checking"]                    # 1 user circuit, its floor, mirror and twin
+    assert (cost["user_circuits"], cost["circuits_with_checks"], cost["shots_added"]) == (1, 4, 600)
+    assert "The cost of checking" in text
 
 
 @need

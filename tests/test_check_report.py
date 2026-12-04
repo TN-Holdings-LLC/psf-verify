@@ -106,3 +106,20 @@ def test_twin_row_said_unchecked_and_doubled_qubit_unreadable():
     rep["shots"] = 999
     code, md = _run(rep)
     assert "| `shots of ising12` |" in md and "shots of `" not in md  # no nested backticks
+
+
+def test_cost_of_checking_key_is_read_or_ignored():
+    rep = _sample()
+    sys.path.insert(0, POC)
+    try:
+        import run_poc
+    finally:
+        sys.path.remove(POC)
+    rep["cost_of_checking"] = run_poc.cost_of_checking(1, 4, rep["shots"])
+    code, md = _run(rep)
+    assert code == 0, md
+    c = rep["cost_of_checking"]
+    assert (c["circuits_added"], c["times_the_user_circuits"], c["shots_added"]) == (3, 4.0, 3000)
+    assert (c["seconds_with_checks"], c["seconds_without_checks"]) == (3.7, 2.9)
+    line = run_poc.cost_line(c)
+    assert "3 circuits added" in line and "4 times your 1" in line and "3 000 shots" in line
