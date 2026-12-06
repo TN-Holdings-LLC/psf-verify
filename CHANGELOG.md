@@ -59,6 +59,11 @@
   with or without the key. `tests/test_check_report.py` and `tests/test_poc.py`: the key's numbers and that a report
   holding it recounts the same.
 
+### Who the POC is for (home's handover of 2026-12-07, 3-3)
+
+- `POC/README.md`: one sentence: the POC is also for those who build the devices (an error on one coupler that adds up
+  in one direction, found by circuits run as sent, is an independent check for them).
+
 ## 0.1.0 (2026-12-02)
 
 The first release. psf-verify gathers the parts of psf-os 0.3.3 and of the lab notebook that build checks made of the
