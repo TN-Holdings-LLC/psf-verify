@@ -8,7 +8,8 @@ how much of the signal the device kept.
 love.os.architect@proton.me. Issues are public.
 
 This page is for research groups and companies who run their own circuits on IBM devices and want to know how far a
-given job's result can be trusted. The software is [psf-verify](../README.md) 0.1.0 (AGPL-3.0-only;
+given job's result can be trusted. It is also for those who build the devices: a report that says an error on one coupler adds
+up in one direction is an independent check, made of circuits run as sent, with no calibration number read. The software is [psf-verify](../README.md) 0.1.0 (AGPL-3.0-only;
 [doi:10.5281/zenodo.24746207](https://doi.org/10.5281/zenodo.24746207)).
 
 ## What it does, and what it does not
