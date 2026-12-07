@@ -235,10 +235,24 @@ def _show(x):
     return "an object" if isinstance(x, dict) else "a list" if isinstance(x, list) else "?"
 
 
+class NotInstalled(Exception):
+    """psf-verify itself cannot be imported in this Python."""
+
+
+NOT_INSTALLED = ("psf-verify is not installed in this Python: install it with "
+                 "`pip install git+https://github.com/TN-Holdings-LLC/psf-verify@v0.1.0` (or `pip install .` in a clone)")
+
+
 def recount(rep):
     """(code, lines): 0 the same, 1 differs, 2 unreadable."""
-    import psf_verify
-    from psf_verify import recount as rc
+    try:
+        import psf_verify
+        from psf_verify import recount as rc
+    except ImportError as e:
+        name = getattr(e, "name", None) or ""
+        if name == "psf_verify" or name.startswith("psf_verify."):
+            raise NotInstalled() from None
+        raise  # a missing dependency of an installed psf-verify stays an unexpected error
     installed = psf_verify.__version__
     man, counts, cards, notes = validate(rep, installed)
     users = [e["label"] for e in man if e["kind"] == "user"]
@@ -297,6 +311,8 @@ def run(data):
         code, lines = recount(load(data))
     except Unreadable as e:
         code, lines = 2, ["**RECOUNT NOT POSSIBLE**", "", f"The report could not be read: {e}.", ""]
+    except NotInstalled:
+        code, lines = 2, ["**RECOUNT NOT POSSIBLE**", "", NOT_INSTALLED + ".", ""]
     except Exception as e:  # the input is not trusted: any other failure is reported, not raised
         code, lines = 2, ["**RECOUNT NOT POSSIBLE**", "",
                           f"The recount stopped on an unexpected error ({type(e).__name__}).", ""]

@@ -71,6 +71,12 @@
   run) the counts and cards came out equal to the first run's, only the date, the seconds and the new key changed.
   `POC/README.md`: a simulator's values can differ in their last digits from machine to machine.
 
+### A plain answer when psf-verify is missing (home's instruction f of 2026-12-07)
+
+- `POC/check_report.py`: when psf-verify itself cannot be imported, the answer says "psf-verify is not installed in
+  this Python" and how to install it, in place of "an unexpected error (ModuleNotFoundError)"; the exit stays 2 (one
+  test in `tests/test_check_report.py`).
+
 ### Planned for 0.2 (not built yet; the owner's decision of 2026-12-07)
 
 - **The check circuits as templates, only their angles rebound.** In a loop of new angles (a training loop, for

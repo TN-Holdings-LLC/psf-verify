@@ -123,3 +123,23 @@ def test_cost_of_checking_key_is_read_or_ignored():
     assert (c["seconds_with_checks"], c["seconds_without_checks"]) == (3.7, 2.9)
     line = run_poc.cost_line(c)
     assert "3 circuits added" in line and "4 times your 1" in line and "3 000 shots" in line
+
+
+def test_psf_verify_not_installed_is_said_plainly(monkeypatch):
+    """With psf_verify unimportable, the answer names the missing package and how to install it; the exit stays 2."""
+    import builtins
+    mod = _mod("check_report")
+    real = builtins.__import__
+
+    def fake(name, *args, **kwargs):
+        if name == "psf_verify" or name.startswith("psf_verify."):
+            raise ModuleNotFoundError(f"No module named {name!r}", name=name)
+        return real(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", fake)
+    code, md = mod.run(json.dumps(_sample()).encode("utf-8"))
+    assert code == 2, md
+    assert "RECOUNT NOT POSSIBLE" in md
+    assert "psf-verify is not installed in this Python" in md
+    assert "pip install git+https://github.com/TN-Holdings-LLC/psf-verify@v0.1.0" in md
+    assert "unexpected error" not in md
