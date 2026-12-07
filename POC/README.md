@@ -42,7 +42,8 @@ up in one direction is an independent check, made of circuits run as sent, with 
   (2.6 + 0.000269 x circuits x shots) with and without the checks. For the sample input: 3 circuits added (4 in the
   job, 4 times your 1), 3 000 shots added at 1 000 per circuit, 3.7 s with the checks and 2.9 s without.
 - Two sample reports are in [`sample_report/`](sample_report/): one from a real device job of the lab notebook (ibm_fez,
-  2026-12-01, read again by psf-verify alone) and one on a simulator.
+  2026-12-01, read again by psf-verify alone) and one on a simulator. The simulator's values depend on the machine (and on the
+  numpy and scipy versions) in their last digits: a run elsewhere can differ there.
 
 ## Limits (as psf-verify's README)
 
