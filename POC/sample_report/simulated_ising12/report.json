@@ -1,6 +1,6 @@
 {
  "title": "psf-verify proof of concept: sample report on a simulator (12-qubit Ising quench, FakeFez)",
- "written": "2026-12-03T01:40:48+01:00",
+ "written": "2026-12-07T01:31:31+01:00",
  "input": "ising12_fakefez.qpy",
  "circuits": [
   "ising12"
@@ -14,12 +14,23 @@
   "numpy": "2.5.3"
  },
  "seconds": {
-  "checks": 0.9,
-  "run": 71.2
+  "checks": 1.4,
+  "run": 37.7
  },
  "simulation": true,
  "seed_simulator": 20261203,
  "note": "simulation only: Aer with fake_fez's noise model, a local copy of a device's properties; no account, no device",
+ "cost_of_checking": {
+  "user_circuits": 1,
+  "circuits_with_checks": 4,
+  "circuits_added": 3,
+  "times_the_user_circuits": 4.0,
+  "shots_per_circuit": 1000,
+  "shots_added": 3000,
+  "seconds_with_checks": 3.7,
+  "seconds_without_checks": 2.9,
+  "formula": "2.6 + 0.000269 x circuits x shots"
+ },
  "manifest": [
   {
    "label": "ising12",

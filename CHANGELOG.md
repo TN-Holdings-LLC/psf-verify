@@ -64,6 +64,25 @@
 - `POC/README.md`: one sentence: the POC is also for those who build the devices (an error on one coupler that adds up
   in one direction, found by circuits run as sent, is an independent check for them).
 
+### The simulated sample report made again (home's instruction c of 2026-12-07)
+
+- `POC/sample_report/simulated_ising12/`: made again by `run_poc.py` (the same input, answers, seed and title), so that
+  it holds `cost_of_checking`; on the workplace's cloud workspace (Qiskit 2.6.2, Aer 0.18.4, numpy 2.5.3, as the first
+  run) the counts and cards came out equal to the first run's, only the date, the seconds and the new key changed.
+  `POC/README.md`: a simulator's values can differ in their last digits from machine to machine.
+
+### Planned for 0.2 (not built yet; the owner's decision of 2026-12-07)
+
+- **The check circuits as templates, only their angles rebound.** In a loop of new angles (a training loop, for
+  example), today's `build.checks` builds the floor, the |0> mirror and the Clifford twin again on every call: on the
+  workplace VS's measurement of 2026-12-07 (Qiskit 2.5.2, ring classifiers of 12 to 24 qubits, 16 layers) that build
+  is about 97 % of one iteration, 167 to 487 ms, against 5 to 9 ms for psf-zero's `compile_template` bind; heaviest
+  the twin (its `Clifford.from_circuit` builds about 2 350 nested circuits per call), then the mirror (one `append`
+  per gate and `remove_final_measurements`). The plan: build each check once per circuit structure and rebind only its
+  angles (the twin's angles are fixed multiples of pi/2, so it is rebuilt only when the rounded angles change). The
+  checks' circuits and every number they give stay as they are; tests compare the rebound checks with a fresh build,
+  gate for gate.
+
 ## 0.1.0 (2026-12-02)
 
 The first release. psf-verify gathers the parts of psf-os 0.3.3 and of the lab notebook that build checks made of the

@@ -1,9 +1,11 @@
 # psf-verify proof of concept: sample report on a simulator (12-qubit Ising quench, FakeFez)
 
-Written 2026-12-03T01:40:48+01:00. Input `ising12_fakefez.qpy`: 1 circuit(s), 1000 shots, simulation only: Aer with fake_fez's noise model, a local copy of a device's properties; no account, no device.
+Written 2026-12-07T01:31:31+01:00. Input `ising12_fakefez.qpy`: 1 circuit(s), 1000 shots, simulation only: Aer with fake_fez's noise model, a local copy of a device's properties; no account, no device.
 psf-verify 0.1.0, Qiskit 2.6.2, Aer 0.18.4.
 
 Every number below is raw: nothing is corrected. A headline number is always shown beside the number that says what it is made of.
+
+**The cost of checking:** 3 circuits added for the checks (4 in the job, 4 times your 1), 3 000 shots added at 1 000 per circuit; 3.7 s by the charge formula (2.6 + 0.000269 x circuits x shots), 2.9 s without the checks.
 
 ## Circuits
 
