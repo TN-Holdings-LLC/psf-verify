@@ -28,6 +28,8 @@ psf-os and psf-verify take that habit to quantum devices: they report what the r
 and leave estimates of the noiseless value to the methods built for that, such as error mitigation; and a quality map
 published by the device's maker is checked against one's own measurements rather than taken as given. Where a part of
 the device is degraded, they find it and work around it rather than correcting for it afterwards.
+Because the record says where the loss sits (a qubit, a coupler, a readout) from the raw counts alone, it is
+also useful to whoever improves the device.
 
 **Try it, ask for a POC, send a result:** [ask for a proof of concept (a form)](https://github.com/TN-Holdings-LLC/psf-verify/issues/new?template=poc_request.yml) ·
 [send a POC result (a form; recounted automatically)](https://github.com/TN-Holdings-LLC/psf-verify/issues/new?template=poc_result.yml) · how to run it yourself: [`POC/README.md`](POC/README.md).
