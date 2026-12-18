@@ -5,6 +5,8 @@
 Checks made of the user's own compiled circuit, added to the same job and read back from the raw counts. Per job they
 answer two questions: can this result be read, and how much of the signal did the device keep.
 
+psf-verify is not affiliated with or endorsed by the Python Software Foundation.
+
 **Status: 0.1.0, installed from GitHub (tag `v0.1.0`); not on PyPI yet, it will be uploaded there later.** It holds the check circuits (`psf_verify.build`: floor,
 mirror, Clifford twin, the rulers' |0> mirrors, string mirrors and readout circuits) with `build.checks` and its
 manifest, the circuit as sent (`psf_verify.assent`: waits, parked qubits, gate summary and hash), and the read-back
