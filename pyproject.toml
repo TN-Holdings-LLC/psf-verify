@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "psf-verify"
-version = "0.1.0"
+version = "0.1.1"
 description = "Checks made of the user's own compiled circuit, added to the same job and read back from the raw counts"
 readme = "README.md"
 license = "AGPL-3.0-only"

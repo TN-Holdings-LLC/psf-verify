@@ -10,5 +10,5 @@ The entries (docs/api.md):
   psf_verify.words               the words, rules and reading tables
 It never imports psf-os.
 """
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = ["__version__"]

@@ -1,4 +1,4 @@
-# Putting psf-verify on PyPI (DRAFT, 2026-12-18; nothing has been uploaded)
+# Putting psf-verify on PyPI (DRAFT, 2026-12-18; nothing has been uploaded; 0.1.1 decided)
 
 The owner's decisions of 2026-12-18: psf-verify goes to PyPI first, with psf-os's 0.4.2 release (psf-os depends on
 psf-verify 0.1); a personal PyPI account; Trusted Publishing from GitHub Actions (no API token). This file is not part
@@ -10,18 +10,23 @@ of the sdist or the wheel.
   (environment `testpypi`), then PyPI (environment `pypi`), each publishing job with `id-token: write`, by
   `pypa/gh-action-pypi-publish@release/v1`. `pyproject.toml` already has the PyPI fields.
 
-## [OWNER] The version: 0.1.0 as it is, or 0.1.1
+## The version: 0.1.1 (the owner's decision of 2026-12-18 04:22 CET)
 
-- **PyPI never takes a version number twice:** once a file of a version is uploaded, that version cannot be uploaded
-  again, not even after it is deleted. A mistake is mended only by a new number.
-- **0.1.0.** The tag `v0.1.0` exists and its commit has no `publish.yml`, so a tag-triggered workflow cannot publish it
-  from that tag. Publishing 0.1.0 would mean building from a later commit under the same number (main's README
-  differs from the tagged one since `v0.1.0`), so the files on PyPI would not be the tagged `v0.1.0`; or moving the
-  tag, which changes what `v0.1.0` has meant on GitHub.
-- **0.1.1.** The version in `pyproject.toml` and `psf_verify/__init__.py` becomes 0.1.1, the CHANGELOG gets a line
-  ("the same code as 0.1.0; first release on PyPI"), and the new tag `v0.1.1` publishes it. psf-os's dependency
-  `psf-verify==0.1.*` accepts it. (The workplace's reading: this one keeps the tag and the files the same; the choice
-  is the owner's.)
+- PyPI never takes a version number twice (not even after a deletion), and the tag `v0.1.0` has no `publish.yml`, so
+  psf-verify goes out as **0.1.1**: `pyproject.toml`, `psf_verify/__init__.py`, `CITATION.cff` (its date and DOI stay
+  0.1.0's, marked as drafts until the release) and the CHANGELOG's 0.1.1 entry ("only changes for distributing on PyPI;
+  the package behaves as 0.1.0 does": `psf_verify/` is unchanged since 0.1.0's release checks). The tag is `v0.1.1`.
+  psf-os's dependency `psf-verify==0.1.*` accepts it. There is no `.zenodo.json` in this repository.
+
+## The README's links are absolute (done on 2026-12-18)
+
+So that they work on the PyPI page, the README's links into the repository point at GitHub's main branch. The README
+also says, after its first paragraph: "psf-verify is not affiliated with or endorsed by the Python Software
+Foundation." (the workplace VS's commit of 2026-12-18, picked onto this branch).
+
+- `docs/api.md` -> https://github.com/TN-Holdings-LLC/psf-verify/blob/main/docs/api.md
+- `CHANGELOG.md` -> https://github.com/TN-Holdings-LLC/psf-verify/blob/main/CHANGELOG.md
+- `POC/README.md` -> https://github.com/TN-Holdings-LLC/psf-verify/blob/main/POC/README.md
 
 ## After it is on PyPI (not before): the README
 

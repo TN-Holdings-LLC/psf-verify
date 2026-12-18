@@ -4,7 +4,7 @@ title: "psf-verify: checks made of the user's own compiled circuit, read back fr
 type: software
 authors:
   - name: "TN Holdings"
-version: "0.1.0"
+version: "0.1.1"   # DRAFT (not released): the date and the version DOI are filled at the release
 license: AGPL-3.0-only
 repository-code: "https://github.com/TN-Holdings-LLC/psf-verify"
 keywords:
@@ -13,5 +13,5 @@ keywords:
   - IBM Heron
   - mirror circuits
   - Clifford twin
-doi: 10.5281/zenodo.24746207
+doi: 10.5281/zenodo.24746207   # DRAFT: 0.1.0's DOI until 0.1.1 is released
 date-released: 2026-12-02

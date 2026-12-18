@@ -12,7 +12,7 @@ mirror, Clifford twin, the rulers' |0> mirrors, string mirrors and readout circu
 manifest, the circuit as sent (`psf_verify.assent`: waits, parked qubits, gate summary and hash), and the read-back
 side moved from the notebook and psf-os 0.3.3 (`psf_verify.recount`, `psf_verify.words`, `psf_verify.seal`: the cards
 and scores from the raw counts, the words and reading tables, the sealed answers). The entries are described in
-[`docs/api.md`](docs/api.md); the release's content in [`CHANGELOG.md`](CHANGELOG.md). Circuits with fractional-angle
+[`docs/api.md`](https://github.com/TN-Holdings-LLC/psf-verify/blob/main/docs/api.md); the release's content in [`CHANGELOG.md`](https://github.com/TN-Holdings-LLC/psf-verify/blob/main/CHANGELOG.md). Circuits with fractional-angle
 gates (rzz, rx) are not handled in 0.1: `build.checks` stops and asks for a compilation without them.
 
 What it does:
@@ -34,7 +34,7 @@ Because the record says where the loss sits (a qubit, a coupler, a readout) from
 also useful to whoever improves the device.
 
 **Try it, ask for a POC, send a result:** [ask for a proof of concept (a form)](https://github.com/TN-Holdings-LLC/psf-verify/issues/new?template=poc_request.yml) ·
-[send a POC result (a form; recounted automatically)](https://github.com/TN-Holdings-LLC/psf-verify/issues/new?template=poc_result.yml) · how to run it yourself: [`POC/README.md`](POC/README.md).
+[send a POC result (a form; recounted automatically)](https://github.com/TN-Holdings-LLC/psf-verify/issues/new?template=poc_result.yml) · how to run it yourself: [`POC/README.md`](https://github.com/TN-Holdings-LLC/psf-verify/blob/main/POC/README.md).
 Issues are public; confidential matters go to love.os.architect@proton.me.
 
 The backend has to run each circuit as sent (no pass that cancels a mirror) and return counts per circuit. Nothing in

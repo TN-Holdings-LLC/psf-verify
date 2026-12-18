@@ -1,6 +1,20 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 (DRAFT, not released; with psf-os 0.4.2, the owner decides when)
+
+The first release on PyPI (the owner's decision of 2026-12-18 04:22 CET: 0.1.1, since PyPI never takes a version
+number twice and the tag `v0.1.0` has no publishing workflow). **Only changes for distributing on PyPI; the package
+behaves as 0.1.0 does** (`psf_verify/` is unchanged since 0.1.0's release checks, 77f1566).
+
+- `.github/workflows/publish.yml`: on a `v*` tag, build and `twine check --strict`, then TestPyPI, then PyPI, by
+  Trusted Publishing (no API token).
+- README: the links into the repository are absolute (`https://github.com/TN-Holdings-LLC/psf-verify/...`), so that
+  they work on the PyPI page; one sentence: psf-verify is not affiliated with or endorsed by the Python Software
+  Foundation.
+- The proof-of-concept files below (`POC/`, under "Unreleased" since 0.1.0) stay in the repository; they are not part
+  of the package.
+
+## Unreleased (repository only, after 0.1.0)
 
 ### Proof of concept (`POC/`, home's instruction of 2026-12-03)
 
