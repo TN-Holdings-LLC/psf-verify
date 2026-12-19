@@ -6,7 +6,7 @@ The first release on PyPI (the owner's decision of 2026-12-18 04:22 CET: 0.1.1, 
 number twice and the tag `v0.1.0` has no publishing workflow). **Only changes for distributing on PyPI; the package
 behaves as 0.1.0 does** (`psf_verify/` is unchanged since 0.1.0's release checks, 77f1566).
 
-- `.github/workflows/publish.yml`: on a `v*` tag, build and `twine check --strict`, then TestPyPI, then PyPI, by
+- `.github/workflows/publish.yml`: on a `v*` tag, build and `twine check --strict`, then PyPI (no TestPyPI step), by
   Trusted Publishing (no API token).
 - README: the links into the repository are absolute (`https://github.com/TN-Holdings-LLC/psf-verify/...`), so that
   they work on the PyPI page; one sentence: psf-verify is not affiliated with or endorsed by the Python Software

@@ -6,9 +6,9 @@ of the sdist or the wheel.
 
 ## What this branch (pypi-0.1.x) adds
 
-- `.github/workflows/publish.yml`, in psf-os's form: on a `v*` tag, build (and `twine check --strict`), then TestPyPI
-  (environment `testpypi`), then PyPI (environment `pypi`), each publishing job with `id-token: write`, by
-  `pypa/gh-action-pypi-publish@release/v1`. `pyproject.toml` already has the PyPI fields.
+- `.github/workflows/publish.yml`, in psf-os's form: on a `v*` tag, build (and `twine check --strict`), then PyPI
+  (environment `pypi`), the publishing job with `id-token: write`, by `pypa/gh-action-pypi-publish@release/v1`. No
+  TestPyPI step (the owner, 2026-12-19). `pyproject.toml` already has the PyPI fields.
 
 ## The version: 0.1.1 (the owner's decision of 2026-12-18 04:22 CET)
 
