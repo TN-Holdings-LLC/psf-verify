@@ -72,6 +72,32 @@ the alternating Neel pattern) it stays small however much of the signal the devi
 and the twin, not alone. The user circuit itself is judged (READS, r) only when its exact answers are given to
 `recount.card`; without them the card holds the checks alone.
 
+## How this differs from a standard Qiskit workflow
+
+What each side does, and the record where this project checked its own side. The table says "does" and "does not";
+it does not say which is better. What has not been measured is written as such.
+
+| | Standard Qiskit flow (transpile, then run) | psf-os / psf-verify | Where it was checked |
+|---|---|---|---|
+| Information used to place the circuit | The provider's reported error rates: by default VF2Layout and VF2PostLayout score candidate layouts from the error rates in the target [1][2]; optimization levels 2 and 3 prefer the best-calibrated qubits [3][4] | The coupling graph, the elements marked failed, and the project's own measurements (edge scans, a small readout job); never a reported error rate | [psf-os README, "No calibration map"](https://github.com/TN-Holdings-LLC/psf-os#readme); edge scans [results/edge-scan-2026-12-07](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook/tree/main/results/edge-scan-2026-12-07) and [results/edge-repeat-F-2026-12-12](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook/tree/main/results/edge-repeat-F-2026-12-12); readout job and list [results/avoid-pays-2026-12-14](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook/tree/main/results/avoid-pays-2026-12-14) |
+| Pass condition | Not a step of the standard flow (its stages: init, layout, routing, translation, optimization, scheduling [3]) | Declared and committed to git before the job | [prereg/wall_night_2026-12-18.md](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook/blob/main/prereg/wall_night_2026-12-18.md) and the record's commit |
+| When a condition is not met | The compiled circuit is returned and can be sent | The run stops before sending | [results/avoid-pays-2026-12-18/README.md](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook/blob/main/results/avoid-pays-2026-12-18/README.md) (the main build stopped; the main job was not sent) |
+| Where the loss sits | Not a step of the standard flow | Named per qubit, coupler and readout from the raw counts | [results/avoid-pays-2026-12-14/README.md](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook/blob/main/results/avoid-pays-2026-12-14/README.md), section "Beside" |
+| Raw counts | Returned by the sampler; keeping or publishing them is up to the user | Committed with every record | e.g. [results/wall-night-2026-12-18/wall/job/raw_counts.json](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook/blob/main/results/wall-night-2026-12-18/wall/job/raw_counts.json) |
+| Re-computation by a second hand | Up to the user | Every record re-scored from its raw counts without IBM; a second, independent computation agreed on the wall night of 2026-12-18 | [reproduce.py](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook/blob/main/reproduce.py), [docs/REPRODUCE.md](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook/blob/main/docs/REPRODUCE.md); [results/wall-night-2026-12-18/README.md](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook/blob/main/results/wall-night-2026-12-18/README.md), section "Second hand" |
+| Detection rate and false-alarm rate | — | Not measured yet (a declared night with planted faults will measure them, beside a run with no per-site check) | — |
+
+Sources for the Qiskit column (Qiskit 2.6 documentation, read on 2026-12-21):
+[1] [VF2Layout](https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.transpiler.passes.VF2Layout);
+[2] [VF2PostLayout](https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.transpiler.passes.VF2PostLayout);
+[3] [Transpiler stages](https://quantum.cloud.ibm.com/docs/guides/transpiler-stages);
+[4] [Preset pass managers](https://quantum.cloud.ibm.com/docs/api/qiskit/transpiler_preset).
+
+**Why there is no quality comparison with Qiskit.** The two start from different premises: Qiskit's layout reads the
+provider's error rates, and psf-os deliberately does not, so a score race would mostly compare those premises. What
+this work offers is not a score but an answer to "which result can be trusted, and where is the loss"; that is put
+in numbers by a declared night with planted faults, against a run with no per-site check.
+
 ## Limits
 
 - **The twin can be nearly the identity.** The Clifford twin rounds every RZ angle to the nearest multiple of pi/2. In
