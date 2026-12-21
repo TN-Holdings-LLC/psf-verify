@@ -1,7 +1,7 @@
 # Putting psf-verify on PyPI (DRAFT, 2026-12-18; nothing has been uploaded; 0.1.1 decided)
 
-The owner's decisions of 2026-12-18: psf-verify goes to PyPI first, with psf-os's 0.4.2 release (psf-os depends on
-psf-verify 0.1); a personal PyPI account; Trusted Publishing from GitHub Actions (no API token). This file is not part
+The owner's decisions of 2026-12-18: psf-verify goes to PyPI first (psf-os depends on psf-verify 0.1); on 2026-12-21
+(decision 8): psf-verify 0.1.1 goes out now, psf-os 0.4.2 after the demon night; a personal PyPI account; Trusted Publishing from GitHub Actions (no API token). This file is not part
 of the sdist or the wheel.
 
 ## What this branch (pypi-0.1.x) adds
@@ -30,8 +30,9 @@ Foundation." (the workplace VS's commit of 2026-12-18, picked onto this branch).
 
 ## After it is on PyPI (not before): the README
 
-The README keeps "not on PyPI yet, it will be uploaded there later" (twice) and the `git clone` lines until then. After
-publishing: `pip install "psf-verify[examples]"` (the example script still comes from the repository or the sdist).
+Superseded on 2026-12-21 (the owner's decision 9): the README says psf-verify is on PyPI (`pip install
+"psf-verify[examples]"`, the clone as the other way) already in the commit before the tag, since the PyPI page shows
+the README of the release and cannot be changed without a new version.
 
 ## Checked at the workplace on 2026-12-18 (no upload, no login)
 
