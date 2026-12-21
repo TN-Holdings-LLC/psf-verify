@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.1 (DRAFT, not released; ahead of psf-os 0.4.2, the owner's decision 8 of 2026-12-21)
+## 0.1.1 (2026-12-21; ahead of psf-os 0.4.2, the owner's decision 8 of 2026-12-21)
 
 The first release on PyPI (the owner's decision of 2026-12-18 04:22 CET: 0.1.1, since PyPI never takes a version
 number twice and the tag `v0.1.0` has no publishing workflow). **Only changes for distributing on PyPI; the package
